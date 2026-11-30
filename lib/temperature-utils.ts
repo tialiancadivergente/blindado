@@ -1,24 +1,26 @@
 export const TEMPERATURE_TAG_MAP: Record<string, number> = {
-  'q': 120466,
-  'm': 120470,
-  'f': 120465,
-  'o': 120467,
-  'org': 120467
+  'q': 121409,
+  'm': 121409,
+  'f': 121409,
+  't': 121409,
+  'o': 121409,
+  'org': 121409
 };
+
+export const NORMALIZED_TEMPERATURE_VALUES = ["q", "f", "m", "t", "org", "ind"] as const;
+
+export type NormalizedTemperature =
+  (typeof NORMALIZED_TEMPERATURE_VALUES)[number];
 
 export const TEMPERATURE_TAG_MAP_ORO: Record<string, string> = {
-  'q': '[BLD] [JAN26] Quente',
-  'm': '[BLD] [JAN26] Morno',
-  'f': '[BLD] [JAN26] Frio',
-  'o': '[BLD] [JAN26] Organico',
-  'org': '[BLD] [JAN26] Organico'
+  'q': '[ORO] ORINHO BR DEZ26 [TRAFEGO]',
+  'm': '[ORO] ORINHO BR DEZ26 [TRAFEGO]',
+  'f': '[ORO] ORINHO BR DEZ26 [TRAFEGO]',
+  't': '[ORO] ORINHO BR DEZ26 [TRAFEGO]',
+  'o': '',
+  'org': ''
 };
 
-/**
- * Retorna o ID da tag baseado na temperatura fornecida
- * @param temperature - Valor da temperatura (q, m, f, o)
- * @returns ID numérico da tag ou null se não encontrado
- */
 export const getTagIdByTemperature = (temperature: string): number | null => {
   return TEMPERATURE_TAG_MAP[temperature] || null;
 };
@@ -27,19 +29,34 @@ export const getTagByTemperatureOro = (temperature: string): string | null => {
   return TEMPERATURE_TAG_MAP_ORO[temperature] || null;
 };
 
-/**
- * Verifica se uma temperatura é válida
- * @param temperature - Valor da temperatura para verificar
- * @returns true se a temperatura é válida, false caso contrário
- */
 export const isValidTemperature = (temperature: string): boolean => {
   return temperature in TEMPERATURE_TAG_MAP;
 };
 
-/**
- * Retorna todas as temperaturas válidas
- * @returns Array com todas as temperaturas válidas
- */
 export const getValidTemperatures = (): string[] => {
   return Object.keys(TEMPERATURE_TAG_MAP);
+};
+
+export const normalizeTemperature = (
+  value: string | string[] | undefined
+): NormalizedTemperature | undefined => {
+  const rawValue = Array.isArray(value) ? value[0] : value;
+  if (!rawValue) return undefined;
+
+  if (rawValue === "o") {
+    return "org";
+  }
+
+  if (
+    rawValue === "q" ||
+    rawValue === "f" ||
+    rawValue === "m" ||
+    rawValue === "t" ||
+    rawValue === "ind" ||
+    rawValue === "org"
+  ) {
+    return rawValue;
+  }
+
+  return undefined;
 };
