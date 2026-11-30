@@ -1,103 +1,109 @@
 "use client";
 
 import React from "react";
-import { CalendarDays, Smartphone, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import {
-	LeadCaptureForm,
-	LeadCaptureSubmitData,
+  LeadCaptureForm,
+  LeadCaptureSubmitData,
 } from "./lead-capture-form";
 
 interface ContainerProps {
-	titleRedLine: React.ReactNode | null,
-	redLine: React.ReactNode | null,
-	formName: string,
-	onSubmit: (data: LeadCaptureSubmitData) => void | Promise<void>;
-	submitError?: string | null;
+  titleRedLine: React.ReactNode | null;
+  redLine: React.ReactNode | null;
+  formName: string;
+  onSubmit: (data: LeadCaptureSubmitData) => void | Promise<void>;
+  submitError?: string | null;
 }
 
 export default function HeroSection({
-	titleRedLine,
-	redLine,
-	formName,
-	onSubmit,
-	submitError
+  titleRedLine,
+  redLine,
+  formName,
+  onSubmit,
+  submitError,
 }: ContainerProps) {
-	return (
-		<section
-			id="hero"
-			className={`flex flex-col items-center md:px-8 px-4 md:py-8 pb-4 justify-start overflow-hidden z-0 bg-[#012224] bg-top md:bg-top bg-cover bg-no-repeat w-full md:h-[842px] font-darker-grotesque bg-[url('/images/bldrc/v2/bg-blindado-mobile.webp')] md:bg-[url('/images/bldrc/v2/bg-blindado.webp')]`}>
-			<div
-				className={`mx-auto sm:px-4 2md:pt-6 pt-2 relative lg:w-[1080px] w-full flex justify-center md:justify-start`}
-			>
-				<div className="w-full 2md:max-w-[528px] max-w-[440px]">
-					<div
-						className={`flex md:justify-start justify-center items-center font-bold text-[#CCCCCC] gap-16 md:mt-0 mt-72`}
-					>
-						<Image
-							src="/images/bldrc/2026-Blindado-Logotipo.webp"
-							alt="Logotipo Resgate dos otimistas"
-							width={208}
-							height={112}
-							priority
-							className="object-contain select-none max-w-[208px] pointer-events-none"
-							style={{
-								maxWidth: "100%",
-								height: "auto",
-							}}
-						/>
-					</div>
-					<div>
-						<p className="md:text-left text-center text-[#FDC104] text-base uppercase font-bold">
-							Dias 19, 20 e 22 de Janeiro de 2026
-						</p>
-						<span className="text-[#FDC104] text-xl font-darker-grotesque uppercase">
-							Workshop prático, online e gratuito
-						</span>
-					</div>
-					<div className="md:mt-6 mt-3 mb-2 font-bebas-neue text-left">
-						<div
-							className={`2md:text-[40px] text-2xl leading-none text-left text-[#f4f0e1] font-spectral font-extrabold`}
-						>
-							{titleRedLine}
-						</div>
-					</div>
+  return (
+    <section
+      id="hero"
+      className="flex flex-col items-center md:px-8 px-4 md:py-8 pb-4 justify-start overflow-hidden z-0 bg-[#012224] bg-top md:bg-top bg-cover bg-no-repeat w-full md:h-[842px] font-darker-grotesque bg-[url('/images/bldrc/v2/bg-blindado-mobile.webp')] md:bg-[url('/images/bldrc/v2/bg-blindado.webp')]"
+    >
+      <div className="mx-auto sm:px-4 2md:pt-6 pt-2 relative lg:w-[1080px] w-full flex justify-center md:justify-start">
+        <div className="w-full 2md:max-w-[528px] max-w-[440px] min-w-0">
 
-					<div
-						className="md:mb-8 mb-4 mt-4 text-[#D3CAC0] 2md:text-2xl text-base font-extralight font-spectral"
-					>
-						{redLine ? (
-							redLine
-						) : (
-							<>
-								Descubra como{" "}
-								<span className="font-bold text-[#C0964B]">
-									AUMENTAR O SEU NÃVEL DE PERMISSÃƒO
-								</span>{" "}
-								e melhorar seus resultados nas finanÃ§as, nos relacionamentos e
-								na saÃºde.
-							</>
-						)}
-					</div>
-					<div className="max-w-lg">
-						<LeadCaptureForm
-							formName={formName}
-							onSubmit={onSubmit}
-							submitError={submitError}
-							submitLabel={
-								<span className="inline-flex items-center gap-2">
-									QUERO ME INSCREVER
-									<ArrowUpRight size={18} />
-								</span>
-							}
-							emailInputClassName="w-full h-[48px] md:h-[58px] px-4 py-3 bg-[#d2cabf] text-[#202a21] placeholder:text-[#202a21] font-mulish border-0 rounded-none"
-							ddiSelectClassName="h-[48px] md:h-[58px] py-3 sm:pl-10 pl-0 sm:pr-2 pr-1 bg-[#d2cabf] text-[#202a21] focus:ring-0 focus:outline-none font-mulish"
-							phoneInputClassName="w-full !h-[48px] md:!h-[58px] flex-1 sm:px-4 px-1 py-3 bg-[#d2cabf] text-[#202a21] focus:outline-none placeholder:text-[#202a21] font-mulish border-0 rounded-none"
-							buttonClassName="w-full max-w-[486px] md:mt-9 mt-6 rounded-xl text-[#FFF] font-bold font-battambang md:py-5 py-2 px-6 text-lg tracking-wide transition-all hover:brightness-110 bg-[linear-gradient(180deg,#FDC104_0%,#D2A106_100%)] shadow-[0px_4px_40px_0px_#D2A106]"
-						/>
-					</div>
-				</div>
-			</div>
-		</section>
-	);
+          {/* LOGOTIPO */}
+          <div className="flex md:justify-start justify-center items-center font-bold text-[#CCCCCC] gap-16 md:mt-0 mt-72">
+            <Image
+              src="/images/bldrc/2026-Blindado-Logotipo.webp"
+              alt="Logotipo 2026 Blindado"
+              width={208}
+              height={112}
+              priority
+              className="object-contain select-none max-w-[208px] pointer-events-none"
+              style={{
+                maxWidth: "100%",
+                height: "auto",
+              }}
+            />
+          </div>
+
+          {/* DATA DO EVENTO */}
+          <div>
+            <p className="md:text-left text-center text-[#FDC104] text-base uppercase font-bold">
+              Dias 19, 20 e 22 de Janeiro de 2026
+            </p>
+
+            <span className="text-[#FDC104] text-xl font-darker-grotesque uppercase">
+              Workshop prático, online e gratuito
+            </span>
+          </div>
+
+          {/* HEADLINE */}
+          <div className="md:mt-6 mt-3 mb-2 font-bebas-neue text-left">
+            <div className="2md:text-[40px] text-2xl leading-none text-left text-[#f4f0e1] font-spectral font-extrabold">
+              {titleRedLine}
+            </div>
+          </div>
+
+          {/* SUBHEADLINE */}
+          {redLine != null && (
+            <div className="md:mb-8 mb-5 mt-4 text-[#D3CAC0] 2md:text-2xl text-base font-extralight font-spectral">
+              {redLine}
+            </div>
+          )}
+
+          {/* FORMULÁRIO */}
+          <div className={`max-w-lg ${redLine == null ? "mt-4" : ""}`}>
+
+            <p
+              className={`font-mulish text-white mb-3 ${
+                redLine == null
+                  ? "text-[16px] md:text-[20px] 2md:text-[23px] font-normal"
+                  : "text-[14px] md:text-[18px] font-bold"
+              }`}
+            >
+              Preencha os espaços abaixo e inscreva-se:
+            </p>
+
+            <LeadCaptureForm
+              formName={formName}
+              onSubmit={onSubmit}
+              submitError={submitError}
+              submitLabel={
+                <span className="inline-flex items-center gap-2">
+                  QUERO ME INSCREVER
+                  <ArrowUpRight size={18} />
+                </span>
+              }
+              emailInputClassName="w-full h-[48px] md:h-[58px] px-4 py-3 bg-[#d2cabf] text-[#202a21] placeholder:text-[#202a21] font-mulish border-0 rounded-none"
+              ddiSelectClassName="h-[48px] md:h-[58px] py-3 sm:pl-10 pl-0 sm:pr-2 pr-1 bg-[#d2cabf] text-[#202a21] focus:ring-0 focus:outline-none font-mulish"
+              phoneInputClassName="w-full !h-[48px] md:!h-[58px] flex-1 sm:px-4 px-1 py-3 bg-[#d2cabf] text-[#202a21] focus:outline-none placeholder:text-[#202a21] font-mulish border-0 rounded-none"
+              buttonClassName="w-full max-w-[486px] md:mt-9 mt-6 rounded-xl text-[#FFF] font-bold font-battambang md:py-5 py-2 px-6 text-lg tracking-wide transition-all hover:brightness-110 bg-[linear-gradient(180deg,#FDC104_0%,#D2A106_100%)] shadow-[0px_4px_40px_0px_#D2A106]"
+            />
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
 }

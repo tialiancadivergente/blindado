@@ -8,14 +8,16 @@ interface IHeadline {
   text: ReactNode;
 }
 
+const headlineClassName =
+  "font-sans text-[24px] md:text-[28px] 2md:text-[34px] font-bold uppercase leading-[120%] text-white";
+
+const subheadlineClassName =
+  "font-mulish text-[16px] md:text-[18px] 2md:text-[20px] font-normal leading-[135%] text-white";
+
 const description = (
-  <p className="font-spectral text-[16px] leading-[135%] text-[#D3CAC0] md:text-[20px]">
-    Descubra quais padrões invisíveis travam o{" "}
-    <span className="font-bold text-[#C0964B]">seu financeiro</span>{" "}
-    e aprenda como superá-los na{" "}
-    <span className="font-bold text-[#C0964B]">
-      Última Edição do Resgate dos Otimistas.
-    </span>
+  <p className={subheadlineClassName}>
+    Descubra quais padrões invisíveis travam o seu financeiro e aprenda
+    como superá-los na Última Edição do Resgate dos Otimistas.
   </p>
 );
 
@@ -25,13 +27,13 @@ export const Headline: IHeadline[] = [
     isPicture: false,
     isLogo: true,
     title: (
-      <p className="font-spectral font-extrabold uppercase leading-[1.05] text-[#D3CAC0]">
+      <h1 className={headlineClassName}>
         Faça seu diagnóstico
-        <br />
-        <span className="text-[#C0964B]">de dependência</span>
-        <br />
-        <span className="text-[#C0964B]">emocional</span> gratuito
-      </p>
+        <br className="hidden 2md:inline" />{" "}
+        de dependência
+        <br className="hidden 2md:inline" />{" "}
+        emocional gratuito
+      </h1>
     ),
     text: description,
   },
@@ -41,38 +43,21 @@ export const Headline: IHeadline[] = [
     isPicture: false,
     isLogo: true,
     title: (
-      <>
-        <p className="font-spectral font-extrabold uppercase leading-[1.05] text-[#D3CAC0] md:hidden">
-          <span className="block whitespace-nowrap">Quantas vezes você</span>
-          <span className="block whitespace-nowrap">
-            já disse: <span className="text-[#C0964B]">“Esse ano vai</span>
-          </span>
-          <span className="block whitespace-nowrap">
-            <span className="text-[#C0964B]">ser diferente”</span> e passa
-          </span>
-          <span className="block whitespace-nowrap">o ano e nada muda?</span>
-        </p>
-
-        <p className="hidden font-spectral text-[34px] font-extrabold uppercase leading-[1.02] text-[#D3CAC0] md:block">
-          <span className="block whitespace-nowrap">Quantas vezes você já</span>
-          <span className="block whitespace-nowrap">
-            disse: <span className="text-[#C0964B]">“Esse ano vai ser</span>
-          </span>
-          <span className="block whitespace-nowrap">
-            <span className="text-[#C0964B]">diferente”</span>
-          </span>
-          <span className="block whitespace-nowrap">e passa o ano e nada</span>
-          <span className="block whitespace-nowrap">muda?</span>
-        </p>
-      </>
+      <h1 className={headlineClassName}>
+        Faça seu diagnóstico
+        <br className="hidden 2md:inline" />{" "}
+        de dependência
+        <br className="hidden 2md:inline" />{" "}
+        emocional gratuito
+      </h1>
     ),
     text: (
-      <p className="font-spectral text-[16px] leading-[135%] text-[#D3CAC0] md:text-[20px]">
-        Descubra quais padrões invisíveis travam a sua vida financeira e aprenda
-        como superá-los no{" "}
-        <span className="font-bold text-[#C0964B]">
-          Resgate dos Otimistas.
-        </span>
+      <p className={subheadlineClassName}>
+        Descubra como aumentar seu nível de Permissão
+        <br className="hidden 2md:inline" />{" "}
+        e entrar em 2026 com resultados reais nas
+        <br className="hidden 2md:inline" />{" "}
+        finanças, nos relacionamentos e na saúde.
       </p>
     ),
   },
@@ -82,49 +67,23 @@ export const Headline: IHeadline[] = [
     isPicture: false,
     isLogo: true,
     title: (
-      <>
-        <p className="font-spectral text-[20px] font-extrabold uppercase leading-[1.05] text-[#D3CAC0] md:hidden">
-          <span className="block whitespace-nowrap">Descubra porque você</span>
-          <span className="block whitespace-nowrap">
-            sabe mais do que muitas
-          </span>
-          <span className="block whitespace-nowrap">
-            pessoas, mas mesmo assim
-          </span>
-          <span className="block whitespace-nowrap text-[#C0964B]">
-            não é tão bem sucedido
-          </span>
-          <span className="block whitespace-nowrap text-[#C0964B]">
-            financeiramente quanto
-          </span>
-          <span className="block whitespace-nowrap text-[#C0964B]">elas.</span>
-        </p>
-
-        <p className="hidden font-spectral text-[33px] font-extrabold uppercase leading-[1.03] text-[#D3CAC0] md:block">
-          <span className="block whitespace-nowrap">Descubra porque você</span>
-          <span className="block whitespace-nowrap">
-            sabe mais do que muitas
-          </span>
-          <span className="block whitespace-nowrap">
-            pessoas, mas mesmo assim
-          </span>
-          <span className="block whitespace-nowrap text-[#C0964B]">
-            não é tão bem sucedido
-          </span>
-          <span className="block whitespace-nowrap text-[#C0964B]">
-            financeiramente quanto
-          </span>
-          <span className="block whitespace-nowrap text-[#C0964B]">elas.</span>
-        </p>
-      </>
+      <h1 className={headlineClassName}>
+        Tem gente que estudou
+        <br className="hidden 2md:inline" />{" "}
+        menos, errou mais e
+        <br className="hidden 2md:inline" />{" "}
+        mesmo assim ganha
+        <br className="hidden 2md:inline" />{" "}
+        mais do que você.
+      </h1>
     ),
     text: (
-      <p className="font-spectral text-[16px] leading-[135%] text-[#D3CAC0] md:text-[20px]">
-        Identifique os padrões invisíveis que travam a sua vida financeira e
-        aprenda como superá-los no{" "}
-        <span className="font-bold text-[#C0964B]">
-          Resgate dos Otimistas.
-        </span>
+      <p className={subheadlineClassName}>
+        Isso tem uma explicação – e você precisa
+        <br className="hidden 2md:inline" />{" "}
+        descobrir qual é se quiser que 2026 seja
+        <br className="hidden 2md:inline" />{" "}
+        finalmente um ano bem-sucedido.
       </p>
     ),
   },
@@ -134,19 +93,19 @@ export const Headline: IHeadline[] = [
     isPicture: false,
     isLogo: true,
     title: (
-      <p className="font-spectral font-extrabold uppercase leading-[1.05] text-[#D3CAC0]">
-        Você já percebeu que
-        <br />
-        sempre fica no “quase”?
-        <br />
-        <span className="text-[#C0964B]">
-          Quase cresce. Quase prospera.
-          <br />
-          Quase dá certo.
-        </span>
-      </p>
+      <h1 className={headlineClassName}>
+        Prepare-se para criar uma
+        <br className="hidden 2md:inline" />{" "}
+        blindagem real na sua vida
+        <br className="hidden 2md:inline" />{" "}
+        financeira, emocional e
+        <br className="hidden 2md:inline" />{" "}
+        física – e parar de travar
+        <br className="hidden 2md:inline" />{" "}
+        no mesmo lugar em 2026.
+      </h1>
     ),
-    text: description,
+    text: null,
   },
 
   {
@@ -154,15 +113,25 @@ export const Headline: IHeadline[] = [
     isPicture: false,
     isLogo: true,
     title: (
-      <p className="font-spectral font-extrabold uppercase leading-[1.05] text-[#D3CAC0]">
-        Você não está atrasado.
-        <br />
-        <span className="text-[#C0964B]">
-          Está emocionalmente preso.
-        </span>
+      <h1 className={headlineClassName}>
+        Pare de assistir
+        <br className="hidden 2md:inline" />{" "}
+        pessoas que sabem
+        <br className="hidden 2md:inline" />{" "}
+        menos do que você
+        <br className="hidden 2md:inline" />{" "}
+        ganharem mais.
+      </h1>
+    ),
+    text: (
+      <p className={subheadlineClassName}>
+        Se 2025 passou e sua vida continua
+        <br className="hidden 2md:inline" />{" "}
+        praticamente igual, o problema não é falta
+        <br className="hidden 2md:inline" />{" "}
+        de esforço, mas de Permissão.
       </p>
     ),
-    text: description,
   },
 
   {
@@ -170,13 +139,13 @@ export const Headline: IHeadline[] = [
     isPicture: false,
     isLogo: true,
     title: (
-      <p className="font-spectral font-extrabold uppercase leading-[1.05] text-[#D3CAC0]">
+      <h1 className={headlineClassName}>
         Tem gente menos preparada
-        <br />
+        <br className="hidden 2md:inline" />{" "}
         vivendo melhor que você.
-        <br />
-        <span className="text-[#C0964B]">E isso não é injustiça.</span>
-      </p>
+        <br className="hidden 2md:inline" />{" "}
+        E isso não é injustiça.
+      </h1>
     ),
     text: description,
   },

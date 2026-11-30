@@ -4,81 +4,104 @@ import { handleScroll } from "@/lib/utils";
 import React from "react";
 
 export default function Biography() {
+  const ButtonParticipate = () => {
+    return (
+      <button
+        type="button"
+        onClick={handleScroll}
+        className="w-full min-h-[56px] md:min-h-[76px] bg-[#C0964B] text-[#000000] font-spectral font-bold text-[20px] md:text-[24px] rounded-none py-4 px-6 transition-all hover:brightness-110"
+      >
+        Destravar Acesso
+      </button>
+    );
+  };
 
-	const ButtonParticipate = () => {
-		return (
-			<button
-              type="button"
-              onClick={handleScroll}
-              className="w-full mb-6 text-[#000] font-bold font-darker-grotesque rounded-xl md:py-5 py-2 px-6 text-[18px] tracking-wide transition-all hover:brightness-110"
-              style={{
-                background:
-                  "linear-gradient(103.26deg, #FFDD73 28.13%, #F1B90A 92.87%)",
-                boxShadow: "0px 4px 24px 0px #D2A106",
-              }}
-            >
-              <span>QUERO ME INSCREVER</span>
-            </button>
-		);
-	};
+  return (
+    <section
+      className="relative flex flex-col items-center justify-start w-full h-auto md:min-h-[1142px] px-4 md:px-8 pt-8 pb-10 md:pb-16 overflow-hidden z-0 bg-[#BEFAFB] bg-top bg-no-repeat md:bg-cover bg-[url('/images/bldrc/v2/bg-blindado-elton-euler-mobile.webp')] md:bg-[url('/images/bldrc/v2/bg-blindado-elton-euler.webp')]"
+    >
+      <div className="mx-auto w-full max-w-[1200px] 2xl:max-w-[1360px] px-2 md:px-4">
+        <div className="flex justify-center md:justify-end mt-[420px] md:mt-0 w-full">
+          <div className="w-full max-w-[650px] md:w-1/2 text-[#07242C]">
 
-	return (
-		<section
-			className={`flex flex-col items-center md:h-[1142px] md:px-8 px-4 py-8 justify-start overflow-hidden z-0 bg-[#BEFAFB] bg-top sm:bg-top md:bg-cover bg-no-repeat w-full h-full md:min-h-[1142px] font-darker-grotesque bg-[url('/images/bldrc/v2/bg-blindado-elton-euler-mobile.webp')] md:bg-[url('/images/bldrc/v2/bg-blindado-elton-euler.webp')]`}
-		>
-			<div className="mx-auto px-4 w-full max-w-[1200px]">
+            <h2 className="font-spectral text-[36px] md:text-[48px] 2xl:text-[56px] leading-[115%] font-bold text-[#006D71]">
+              Elton Euler:
+            </h2>
 
-				<div className="flex justify-center md:justify-end md:mt-[0px] mt-[420px] w-full">
-					<div className="w-full max-w-[512px] text-[#F4F0E1]">
+            <h3 className="font-spectral mt-5 md:mt-9 mb-6 md:mb-8 text-[21px] md:text-[26px] 2xl:text-[28px] leading-[130%] font-bold text-[#07242C]">
+              Líder e Idealizador da Aliança Divergente
+            </h3>
 
-						<h2 className="font-spectral text-[36px] md:text-[45px]/[54px] font-bold text-[#C0964B]">
-							Elton Euler:
-						</h2>
+            <div className="flex flex-col gap-6 md:gap-8 2xl:gap-10 font-sans font-normal text-[16px] md:text-[18px] 2xl:text-[20px] leading-[145%] text-[#07242C]">
 
-						<h3 className="font-spectral mt-4 mb-6 text-xl md:text-2xl font-bold">
-							Líder e Idealizador da Aliança Divergente
-						</h3>
+              <p>
+                “Eu não dei certo na vida ensinando as pessoas a serem
+                bem-sucedidas. Eu dei certo antes. Mas logo percebi que
+                existiam muitas pessoas vivendo como eu vivia antes — se
+                esforçando, acreditando, tentando... sem resultado. Foi
+                quando eu decidi fazer por elas o que eu tinha conseguido
+                fazer por mim.” — Elton Euler.
+              </p>
 
-						<div className="flex flex-col gap-6 font-regular font-raleway">
+              <p>
+                Elton é um dos grandes exemplos de persistência e superação
+                da atualidade. Alguém que conhece de perto a frustração de
+                se dedicar ao máximo e ainda assim não ver a vida avançar.
+              </p>
 
-							<p>
-								“Eu não dei certo na vida ensinando as pessoas a serem bem-sucedidas. Eu dei certo antes. Mas logo percebi que existiam muitas pessoas vivendo como eu vivia antes — se esforçando, acreditando, tentando... sem resultado. Foi quando eu decidi fazer por elas o que eu tinha conseguido fazer por mim.” — Elton Euler.
-							</p>
+              <p>
+                Antes de se tornar multimilionário e uma das principais
+                referências em desenvolvimento humano no Brasil, Elton
+                quebrou 17 vezes, chegou a acreditar que o sucesso não era
+                para ele e até desistiu de empreender. Tentou levar uma
+                “vida normal”, buscar um emprego, até perceber que aquilo
+                não pagaria suas dívidas, suas contas — nem realizaria
+                seus sonhos.
+              </p>
 
-							<p>
-								Elton é um dos grandes exemplos de persistência e superação da atualidade. Alguém que conhece de perto a frustração de se dedicar ao máximo e ainda assim não ver a vida avançar.
-							</p>
+              <p>
+                Foi então que decidiu voltar para os negócios. Mas, dessa
+                vez, consciente de que só esforço não seria suficiente.
+                Ele precisava descobrir o que realmente estava faltando.
+              </p>
 
-							<p>
-								Antes de se tornar multimilionário e uma das principais referências em desenvolvimento humano no Brasil, Elton quebrou 17 vezes, chegou a acreditar que o sucesso não era para ele e até desistiu de empreender. Tentou levar uma “vida normal”, buscar um emprego, até perceber que aquilo não pagaria suas dívidas, suas contas — nem realizaria seus sonhos.
-							</p>
+              <p>
+                Quando encontrou essa resposta, saiu das dívidas e se tornou
+                milionário em menos de 3 anos. Desde então, já apoiou mais
+                de 150 mil pessoas em 40 países, por meio de técnicas e
+                métodos que entrega com uma clareza única — e que
+                transformam a forma como as pessoas veem a própria vida
+                e os resultados que constroem.
+              </p>
 
-							<p>
-								Foi então que decidiu voltar para os negócios. Mas, dessa vez, consciente de que só esforço não seria suficiente. Ele precisava descobrir o que realmente estava faltando.
-							</p>
+              <p>
+                Terapeuta, empresário, escritor e pesquisador, Elton tem a
+                habilidade rara de te mostrar o que ninguém conseguiu e
+                te fazer entender, de forma simples e direta, o que
+                precisa mudar para 2026 não ser apenas mais um ano.
+              </p>
 
-							<p>
-								Quando encontrou essa resposta, saiu das dívidas e se tornou milionário em menos de 3 anos. Desde então, já apoiou mais de 150 mil pessoas em 40 países, por meio de técnicas e métodos que entrega com uma clareza única — e que transformam a forma como as pessoas veem a própria vida e os resultados que constroem.
-							</p>
+              <p>
+                Se você vem se esforçando, tentando mudar e mesmo assim
+                sente que está sempre no mesmo lugar, talvez tudo o que
+                você precise hoje seja exatamente isso: um encontro com
+                ele no Blindado 2026.
+              </p>
 
-							<p>
-								Terapeuta, empresário, escritor e pesquisador, Elton tem a habilidade rara de te mostrar o que ninguém conseguiu e te fazer entender, de forma simples e direta, o que precisa mudar para 2026 não ser apenas mais um ano.
-							</p>
+              <p>
+                Você pode ser o próximo a romper esse ciclo e construir
+                uma virada real. Não perca essa oportunidade.
+              </p>
 
-							<p>
-								Se você vem se esforçando, tentando mudar e mesmo assim sente que está sempre no mesmo lugar, talvez tudo o que você precise hoje seja exatamente isso: um encontro com ele no Blindado 2026.
-							</p>
+            </div>
 
-							<p>
-								Você pode ser o próximo a romper esse ciclo e construir uma virada real. Não perca essa oportunidade.
-							</p>
+            <div className="w-full mt-6 md:mt-8">
+              <ButtonParticipate />
+            </div>
 
-							<ButtonParticipate />
-
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-	);
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
