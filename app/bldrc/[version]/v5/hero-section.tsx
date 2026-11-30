@@ -49,7 +49,7 @@ export default function HeroSection({
 					</div>
 					<div>
 						<p className="md:text-left text-center text-[#FDC104] text-base uppercase font-bold">
-							Dias 19, 20 e 21 de Janeiro de 2026
+							Dias 19, 20 e 22 de Janeiro de 2026
 						</p>
 						<span className="text-[#FDC104] text-xl font-darker-grotesque uppercase">
 							Workshop prático, online e gratuito
