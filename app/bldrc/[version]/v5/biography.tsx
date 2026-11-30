@@ -8,31 +8,27 @@ export default function Biography() {
 	const ButtonParticipate = () => {
 		return (
 			<button
-				onClick={handleScroll}
-				className="
-					w-full md:w-[512px]
-					h-[56px] md:h-[66px]
-					flex items-center justify-center
-					font-spectral font-bold
-					text-black
-					py-[16px]
-					text-base md:text-xl
-					transition-all hover:brightness-110
-					bg-[#C0964B]
-				"
-			>
-				Destravar Acesso
-			</button>
+              type="button"
+              onClick={handleScroll}
+              className="w-full mb-6 text-[#000] font-bold font-darker-grotesque rounded-xl md:py-5 py-2 px-6 text-[18px] tracking-wide transition-all hover:brightness-110"
+              style={{
+                background:
+                  "linear-gradient(103.26deg, #FFDD73 28.13%, #F1B90A 92.87%)",
+                boxShadow: "0px 4px 24px 0px #D2A106",
+              }}
+            >
+              <span>QUERO ME INSCREVER</span>
+            </button>
 		);
 	};
 
 	return (
 		<section
-			className={`min-h-[2060px] md:h-[1608px] md:min-h-[1608px] flex flex-col items-center p-4 md:p-0 justify-start overflow-hidden bg-[#031B22] bg-[url('/images/oro/v3/biografia_ramon_mobile.webp')] md:bg-[url('/images/oro/v3/biografia_ramon.webp')] bg-cover bg-top md:bg-center z-0`}
+			className={`flex flex-col items-center md:h-[1142px] md:px-8 px-4 py-8 justify-start overflow-hidden z-0 bg-[#BEFAFB] bg-top sm:bg-top md:bg-cover bg-no-repeat w-full h-full md:min-h-[1142px] font-darker-grotesque bg-[url('/images/bldrc/v2/bg-blindado-elton-euler-mobile.webp')] md:bg-[url('/images/bldrc/v2/bg-blindado-elton-euler.webp')]`}
 		>
 			<div className="mx-auto px-4 w-full max-w-[1200px]">
 
-				<div className="flex justify-center md:justify-end mt-[800px] md:mt-[150px] w-full">
+				<div className="flex justify-center md:justify-end md:mt-[0px] mt-[420px] w-full">
 					<div className="w-full max-w-[512px] text-[#F4F0E1]">
 
 						<h2 className="font-spectral text-[36px] md:text-[45px]/[54px] font-bold text-[#C0964B]">

@@ -26,22 +26,34 @@ export default function HeroSection({
 	return (
 		<section
 			id="hero"
-			className={`relative h-[1171px] md:h-[901px] flex flex-col items-center p-4 md:p-0 justify-start md:justify-center overflow-hidden bg-[#071117] bg-[url('/images/oro/v3/o_resgate_dos_otimistas_mobile.webp')] md:bg-[url('/images/oro/v3/o_resgate_dos_otimistas.webp')] bg-cover bg-top md:bg-center z-0`}		>
+			className={`flex flex-col items-center md:px-8 px-4 md:py-8 pb-4 justify-start overflow-hidden z-0 bg-[#012224] bg-top md:bg-top bg-cover bg-no-repeat w-full md:h-[842px] font-darker-grotesque bg-[url('/images/bldrc/v2/bg-blindado-mobile.webp')] md:bg-[url('/images/bldrc/v2/bg-blindado.webp')]`}>
 			<div
 				className={`mx-auto sm:px-4 2md:pt-6 pt-2 relative lg:w-[1080px] w-full flex justify-center md:justify-start`}
 			>
-				<div className="w-full 2md:max-w-[528px] max-w-[440px] pt-48 2md:pt-32">
+				<div className="w-full 2md:max-w-[528px] max-w-[440px]">
 					<div
-						className={`text-[#fff] font-raleway font-medium text-[14px] flex items-center mt-8 justify-start sm:gap-8 gap-2 xl:text-2xl sm:text-2xl text-sm`}
+						className={`flex md:justify-start justify-center items-center font-bold text-[#CCCCCC] gap-16 md:mt-0 mt-72`}
 					>
-						<div className="flex items-center justify-center leading-none gap-2 text-[#F4F0E1] font-raleway font-medium text-xs md:text-[14px]">
-							<CalendarDays className="text-[#C0964B]" size={18} />
-							20, 21 e 22/07 | Às 19h55
-						</div>
-						<div className="flex items-center justify-center leading-none gap-2 text-[#F4F0E1] font-raleway font-medium text-xs md:text-[14px]">
-							<Smartphone className="text-[#C0964B]" size={18} />
-							Online
-						</div>
+						<Image
+							src="/images/bldrc/2026-Blindado-Logotipo.webp"
+							alt="Logotipo Resgate dos otimistas"
+							width={208}
+							height={112}
+							priority
+							className="object-contain select-none max-w-[208px] pointer-events-none"
+							style={{
+								maxWidth: "100%",
+								height: "auto",
+							}}
+						/>
+					</div>
+					<div>
+						<p className="md:text-left text-center text-[#FDC104] text-base uppercase font-bold">
+							Dias 19, 20 e 21 de Janeiro de 2026
+						</p>
+						<span className="text-[#FDC104] text-xl font-darker-grotesque uppercase">
+							Workshop prático, online e gratuito
+						</span>
 					</div>
 					<div className="md:mt-6 mt-3 mb-2 font-bebas-neue text-left">
 						<div
@@ -74,14 +86,14 @@ export default function HeroSection({
 							submitError={submitError}
 							submitLabel={
 								<span className="inline-flex items-center gap-2">
-									PARTICIPAR GRATUITAMENTE
+									QUERO ME INSCREVER
 									<ArrowUpRight size={18} />
 								</span>
 							}
-							emailInputClassName="w-full h-[48px] md:h-[58px] border border-[#F4F0E11A] flex rounded-[10px] flex-1 px-4 py-4 bg-[#F4F0E11A] text-[#F4F0E1] focus:text-[#F4F0E1] placeholder:text-[#F4F0E1] focus:placeholder:text-[#F4F0E1]"
-							ddiSelectClassName="h-[48px] md:h-[58px] py-4 pl-10 pr-2 bg-[#FFFFFF33] rounded-l-[10px] border border-[#FFFFFF33] border-r-[0px] text-[#F4F0E1] focus:outline-none"
-							phoneInputClassName="w-full !h-[48px] md:!h-[58px] px-4 py-4 rounded-r-[10px] bg-[#F4F0E11A] text-[#F4F0E1] focus:text-[#F4F0E1] placeholder:text-[#F4F0E1] focus:placeholder:text-[#F4F0E1] focus:outline-none border border-[#F4F0E11A] border-l-[0px]"
-							buttonClassName="w-full max-w-[512px] h-[46px] md:h-[56px] flex items-center justify-center gap-2 whitespace-nowrap font-raleway font-extrabold text-[#FFFFFF] rounded-[10px] px-[48px] py-[16px] text-base uppercase tracking-wide transition-all hover:brightness-110 border border-transparent bg-[linear-gradient(88.53deg,_#D10C10_0%,_#9B0609_100%)] shadow-[0px_6px_13px_0px_#00000033]"
+							emailInputClassName="w-full h-[48px] md:h-[58px] px-4 py-3 bg-[#d2cabf] text-[#202a21] placeholder:text-[#202a21] font-mulish border-0 rounded-none"
+							ddiSelectClassName="h-[48px] md:h-[58px] py-3 sm:pl-10 pl-0 sm:pr-2 pr-1 bg-[#d2cabf] text-[#202a21] focus:ring-0 focus:outline-none font-mulish"
+							phoneInputClassName="w-full !h-[48px] md:!h-[58px] flex-1 sm:px-4 px-1 py-3 bg-[#d2cabf] text-[#202a21] focus:outline-none placeholder:text-[#202a21] font-mulish border-0 rounded-none"
+							buttonClassName="w-full max-w-[486px] md:mt-9 mt-6 rounded-xl text-[#FFF] font-bold font-battambang md:py-5 py-2 px-6 text-lg tracking-wide transition-all hover:brightness-110 bg-[linear-gradient(180deg,#FDC104_0%,#D2A106_100%)] shadow-[0px_4px_40px_0px_#D2A106]"
 						/>
 					</div>
 				</div>
