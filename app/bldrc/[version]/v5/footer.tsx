@@ -19,7 +19,7 @@ export default function Footer() {
 				"
 			>
 				<div className="hidden font-raleway text-[14px] font-normal leading-[135%] text-white lg:block lg:text-left">
-					<p>Copyright © O Resgate Dos Otimistas.</p>
+					<p>COPYRIGHT © 2026 Blindado.</p>
 					<p>Todos os direitos reservados.</p>
 				</div>
 
@@ -33,7 +33,7 @@ export default function Footer() {
 				/>
 
 				<div className="block text-center font-raleway text-[14px] font-normal leading-[135%] text-white lg:hidden">
-					<p>Copyright © O Resgate Dos Otimistas.</p>
+					<p>COPYRIGHT © 2026 Blindado.</p>
 					<p>Todos os direitos reservados.</p>
 				</div>
 
@@ -67,20 +67,6 @@ export default function Footer() {
 					</p>
 				</div>
 			</footer>
-
-			<div className="mx-auto mt-12 w-full max-w-[1680px]">
-				<p className="mb-3 text-center font-raleway text-[14px] font-bold leading-[135%] text-white lg:text-left">
-					AVISO LEGAL:
-				</p>
-
-				<p className="text-center font-raleway text-[14px] leading-[135%] text-white lg:text-left">
-					Os resultados podem variar de pessoa para pessoa. Este método tem
-					caráter educacional e de desenvolvimento pessoal, não garantindo
-					ganhos financeiros imediatos ou específicos. O sucesso depende da
-					aplicação prática de cada participante. Este site não é afiliado,
-					endossado ou patrocinado pelo Google ou Meta.
-				</p>
-			</div>
 		</div>
 	);
 }
