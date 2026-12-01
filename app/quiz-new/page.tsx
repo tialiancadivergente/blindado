@@ -4,7 +4,6 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { formatRequestErrorMessage } from "@/app/modules/format-request-error-message";
 import {
   isMultipleInputType,
-  isOpenInputType,
 } from "@/app/modules/lead-score/lead-score-input-type";
 import {
   buildLeadScoreAnswerItems,
@@ -25,11 +24,6 @@ import {
 import ContainerQuest from "./container";
 import TagManager from "react-gtm-module";
 import { useSearchParams } from "next/navigation";
-import { getTagByTemperatureOro } from "@/lib/temperature-utils";
-import { TRACKING_GA_PROPERTY_ID, TRACKING_LEADSCORE_EVENT_ID, TRACKING_LEADSCORE_EVENT_NAME, TRACKING_LEADSCORE_RESPONSES_WEBHOOK, TRACKING_LEADSCORE_SUMMARY_WEBHOOK } from "@/lib/config/tracking";
-import { sendLeadTracking } from "@/lib/tracking/leadTracking";
-import useUserIP from "../hooks/useUserIP";
-import { sendLeadScoreTracking } from "@/lib/tracking/leadScoreTracking";
 import { readLeadContact, removeLeadContact } from "@/lib/lead-contact-storage";
 
 function QuizNewPageContent() {
@@ -45,13 +39,6 @@ function QuizNewPageContent() {
   const [temperature, setTemperature] = useState("f");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [temperatura, setTemperatura] = useState<string | null>(null)
-  const [domain, setDomain] = useState<string>("")
-  const [launch, setLaunch] = useState<string>("[ORO][MAR26]");
-  const [isLoading, setIsLoading] = useState(false)
-  const [hasSent, setHasSent] = useState(false)
-
-  const userIp = useUserIP();
 
   const mutationCreateLeadScoreStart = useCreateLeadScoreStart();
 

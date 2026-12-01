@@ -75,7 +75,7 @@ export default function ContainerQuest({
             <div className="w-full max-w-4xl mx-auto">
               <div className="mb-6 md:mb-8 flex justify-center">
                 <Image
-                  src="/images/bldrc/2026-Blindado-Logotipo.webp"
+                  src="/images/bldrc/logo_blindado_2027.png"
                   alt="Logotipo Resgate dos otimistas"
                   width={
                     typeof window !== "undefined" && window.innerWidth > 768

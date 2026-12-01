@@ -76,12 +76,12 @@ export default function SplashScreenV4({ children }: { children: React.ReactNode
           className="fixed inset-0 flex flex-col items-center justify-center sm:bg-center bg-left bg-cover bg-no-repeat z-50 bg-[#012224]"
         >
           <motion.img 
-            src={"/images/bldrc/logo-blindado.png"} 
+            src={"/images/bldrc/logo_blindado_2027.png"} 
             alt="Logo"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className='w-[134px] ml-4'
+            className='w-[134px] ml-4 mb-4'
           />
           <div className="w-64 h-2 bg-[#07242c] rounded-full overflow-hidden">
             <motion.div 
