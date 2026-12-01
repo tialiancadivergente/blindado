@@ -1,38 +1,76 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Footer() {
-  return (
-    <footer className="bg-custom-background text-custom-foreground border-t border-gray-800 py-6 p-10 md:p-6 relative z-10">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="flex flex-col md:flex-row items-center justify-center md:justify-start space-y-3 md:space-y-0 space-x-0 md:space-x-6 mb-4 md:mb-0">
-            <Link
-              href="/privacy"
-              className="text-foreground/70 text-xs md:text-sm hover:text-primary transition-colors text-center md:text-left"
-            >
-              POLÍTICA DE PRIVACIDADE
-            </Link>
-          </div>
+	return (
+		<div className="w-full bg-[#031B22] bg-[radial-gradient(50%_75.08%_at_50%_100.2%,_rgba(16,68,72,0.5)_0%,_rgba(16,68,72,0.2)_34.73%,_rgba(16,68,72,0)_100%)] py-16 px-8 lg:px-16">
+			<footer
+				className="
+					mx-auto
+					flex
+					w-full
+					max-w-[1680px]
+					flex-col
+					items-center
+					justify-between
+					gap-8
+					lg:flex-row
+					lg:gap-8
+				"
+			>
+				<div className="hidden font-raleway text-[14px] font-normal leading-[135%] text-white lg:block lg:text-left">
+					<p>COPYRIGHT © 2026 Blindado.</p>
+					<p>Todos os direitos reservados.</p>
+				</div>
 
-          <div className="mb-4 md:mb-0 text-center">
-            <Link href="/" className="flex justify-center">
-              <img
-                src="/images/logo.png"
-                alt="Logo O Resgate dos Otimistas"
-                className="w-auto"
-              />
-            </Link>
-          </div>
-          <div className="flex flex-col items-center md:items-end md:space-x-2">
-            <span className="text-foreground/70 text-xs mb-2 md:mb-0 text-center md:text-right">
-              COPYRIGHT © 2026 Blindado.
-            </span>
-            <span className="text-sm">Todos os direitos reservados.</span>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+				<Link href="/" className="flex justify-center">
+					<Image
+						src="/images/logo-alianca-divergente.png"
+						alt="Logomarca Aliança Divergente"
+						width={250}
+						height={32}
+						priority
+						className="object-contain"
+					/>
+				</Link>
+
+				<div className="block text-center font-raleway text-[14px] font-normal leading-[135%] text-white lg:hidden">
+					<p>COPYRIGHT © 2026 Blindado.</p>
+					<p>Todos os direitos reservados.</p>
+				</div>
+
+				<div className="flex flex-col items-center lg:items-start">
+					<div className="flex items-center gap-2">
+						<Link
+							href="https://bldrc.aliancadivergente.com.br/politica-de-privacidade"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="font-raleway text-[14px] leading-[135%] text-white transition-colors duration-200 hover:text-[#C0964B]"
+						>
+							Política de privacidade
+						</Link>
+
+						<span className="font-raleway text-[14px] leading-[135%] text-white">
+							|
+						</span>
+
+						<Link
+							href="https://bldrc.aliancadivergente.com.br/termos-de-uso"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="font-raleway text-[14px] leading-[135%] text-white transition-colors duration-200 hover:text-[#C0964B]"
+						>
+							Termos de uso
+						</Link>
+					</div>
+
+					<p className="text-center font-raleway text-[12px] leading-[135%] text-white lg:text-left">
+						ALIANCA DIVERGENTE LTDA - CNPJ: 59.301.463.0001-36
+					</p>
+				</div>
+			</footer>
+		</div>
+	);
 }
