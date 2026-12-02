@@ -50,7 +50,7 @@ export const Headline: IHeadline[] = [
 
         <h1 className="font-battambang font-bold text-white text-[22px] leading-[1.3] md:text-[30px] md:leading-[1.33]">
           DESCUBRA COMO SE LIVRAR DO QUE TE IMPEDIU DE FAZER O QUE VOCÊ
-          GOSTARIA DE TER FEITO EM 2025, MAS NÃO FEZ, MESMO SABENDO COMO FAZER
+          GOSTARIA DE TER FEITO EM 2026, MAS NÃO FEZ, MESMO SABENDO COMO FAZER
         </h1>
       </div>
     ),
@@ -73,7 +73,7 @@ export const Headline: IHeadline[] = [
 
         <h1 className="font-battambang font-bold text-white text-[22px] leading-[1.3] md:text-[30px] md:leading-[1.3]">
           DESCUBRA COMO SE LIVRAR DO QUE TE IMPEDIU DE FAZER O QUE VOCÊ
-          GOSTARIA DE TER FEITO EM 2025, MAS NÃO FEZ, MESMO SABENDO COMO FAZER
+          GOSTARIA DE TER FEITO EM 2026, MAS NÃO FEZ, MESMO SABENDO COMO FAZER
         </h1>
       </div>
     ),
@@ -96,7 +96,7 @@ export const Headline: IHeadline[] = [
 
         <h1 className="font-battambang font-bold text-white text-[22px] leading-[1.3] md:text-[32px] md:leading-[1.3]">
           DESCUBRA COMO SE LIVRAR DO QUE TE IMPEDIU DE FAZER O QUE VOCÊ
-          GOSTARIA DE TER FEITO EM 2025, MAS NÃO FEZ, MESMO SABENDO COMO FAZER
+          GOSTARIA DE TER FEITO EM 2026, MAS NÃO FEZ, MESMO SABENDO COMO FAZER
         </h1>
       </div>
     ),
@@ -124,7 +124,7 @@ export const Headline: IHeadline[] = [
     ),
     text: (
       <p className={subheadlineClassName}>
-        Se 2025 passou e sua vida continua
+        Se 2026 passou e sua vida continua
         <br className="hidden 2md:inline" />{" "}
         praticamente igual, o problema não é falta
         <br className="hidden 2md:inline" />{" "}

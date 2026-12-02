@@ -65,7 +65,7 @@ const darkerGrotesque = Darker_Grotesque({
 })
 
 export const metadata: Metadata = {
-  title: "2026 Blindado",
+  title: "2027 Blindado",
   description:
     "Faça seu diagnóstico de dependência emocional gratuito e descubra como aumentar seu nível de permissão.",
   icons: {

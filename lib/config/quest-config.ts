@@ -3,7 +3,7 @@ export const DEFAULT_QUEST_FORM_VERSION_ID =
 
 const QUEST_WHATSAPP_URL_BY_TEMPERATURE = {
   f: "https://sendflow.click/i/orinhobrasildez26",
-  org: "https://sendflow.click/i/orinhobrasildez26",
+  org: "https://sendflow.click/i/bld27-org",
   m: "https://sendflow.click/i/orinhobrasildez26",
   q: "https://sendflow.click/i/orinhobrasildez26",
   t: "https://sendflow.click/i/orinhobrasildez26",

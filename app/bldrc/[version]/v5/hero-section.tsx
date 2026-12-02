@@ -31,11 +31,10 @@ export default function HeroSection({
       <div className="mx-auto sm:px-4 2md:pt-6 pt-2 relative lg:w-[1080px] w-full flex justify-center md:justify-start">
         <div className="w-full 2md:max-w-[528px] max-w-[440px] min-w-0">
 
-          {/* LOGOTIPO */}
           <div className="flex md:justify-start justify-center items-center font-bold text-[#CCCCCC] gap-16 md:mt-0 mt-72">
             <Image
-              src="/images/bldrc/2026-Blindado-Logotipo.webp"
-              alt="Logotipo 2026 Blindado"
+              src="/images/bldrc/logo_blindado_2027.png"
+              alt="Logotipo 2027 Blindado"
               width={208}
               height={112}
               priority
@@ -47,10 +46,9 @@ export default function HeroSection({
             />
           </div>
 
-          {/* DATA DO EVENTO */}
           <div>
             <p className="md:text-left text-center text-[#FDC104] text-base uppercase font-bold">
-              Dias 19, 20 e 22 de Janeiro de 2026
+              Dias 11, 12 e 13 de Janeiro de 2027
             </p>
 
             <span className="text-[#FDC104] text-xl font-darker-grotesque uppercase">
@@ -58,21 +56,18 @@ export default function HeroSection({
             </span>
           </div>
 
-          {/* HEADLINE */}
           <div className="md:mt-6 mt-3 mb-2 font-bebas-neue text-left">
             <div className="2md:text-[40px] text-2xl leading-none text-left text-[#f4f0e1] font-spectral font-extrabold">
               {titleRedLine}
             </div>
           </div>
 
-          {/* SUBHEADLINE */}
           {redLine != null && (
             <div className="md:mb-8 mb-5 mt-4 text-[#D3CAC0] 2md:text-2xl text-base font-extralight font-spectral">
               {redLine}
             </div>
           )}
 
-          {/* FORMULÁRIO */}
           <div className={`max-w-lg ${redLine == null ? "mt-4" : ""}`}>
 
             <p
