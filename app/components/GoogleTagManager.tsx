@@ -9,7 +9,7 @@ const GoogleTagManager = () => {
     const userIp = useUserIP(); // Captura o IP no carregamento
     console.log('meu ip =>', userIp);
     useEffect(() => {
-        const defaultGtmId = 'GTM-PT8FKTDN';
+        const defaultGtmId = 'GTM-KDPHP732';
 
         const getGtmIdByHostname = (hostname: string) => {
             // Normaliza host (ignora porta, se houver)
@@ -20,9 +20,9 @@ const GoogleTagManager = () => {
 
             // Mapeamento por subdomínio específico
             const map: Record<string, string> = {
-                mt: 'GTM-K72SR8R4',
-                gg: 'GTM-NNCP73G5',
-                tt: 'GTM-WD86PJNQ',
+                mt: 'GTM-PT8FKTDN',
+                gg: 'GTM-PT8FKTDN',
+                tt: 'GTM-PT8FKTDN',
             };
 
             // Se houver correspondência exata para o primeiro label, usa-a

@@ -2,11 +2,11 @@ export const DEFAULT_QUEST_FORM_VERSION_ID =
   "3aa03f66-6d8c-4157-9909-7317a148a87b";
 
 const QUEST_WHATSAPP_URL_BY_TEMPERATURE = {
-  f: "https://sendflow.click/i/orinhobrasildez26",
+  f: "https://sendflow.click/i/bld27-traf",
   org: "https://sendflow.click/i/bld27-org",
-  m: "https://sendflow.click/i/orinhobrasildez26",
-  q: "https://sendflow.click/i/orinhobrasildez26",
-  t: "https://sendflow.click/i/orinhobrasildez26",
+  m: "https://sendflow.click/i/bld27-traf",
+  q: "https://sendflow.click/i/bld27-traf",
+  t: "https://sendflow.click/i/bld27-traf",
 } as const;
 
 const QUEST_WHATSAPP_URL_BY_REGION = {
