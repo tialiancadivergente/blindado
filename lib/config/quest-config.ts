@@ -1,5 +1,5 @@
 export const DEFAULT_QUEST_FORM_VERSION_ID =
-  "c0909c2f-4bb6-49fe-8fac-7153076f6781";
+  "3aa03f66-6d8c-4157-9909-7317a148a87b";
 
 const QUEST_WHATSAPP_URL_BY_TEMPERATURE = {
   f: "https://sendflow.click/i/orinhobrasildez26",
