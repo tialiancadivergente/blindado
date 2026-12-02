@@ -27,7 +27,7 @@ export default function HeroSection({
     <div>
       <section
         id="hero"
-        className="flex flex-col items-center md:px-8 md:py-8 pb-4 justify-start overflow-hidden z-0 bg-[#012224] bg-top md:bg-top bg-cover bg-no-repeat w-full md:h-full md:min-h-screen h-[1208px] font-battambangbg-[url('/images/bldrc/bg-blindado-mobile.webp')] md:bg-[url('/images/bldrc/bg-blindado.webp')]"
+        className="flex flex-col items-center md:px-8 md:py-8 pb-4 justify-start overflow-hidden z-0 bg-[#012224] bg-top md:bg-top bg-cover bg-no-repeat w-full md:h-full md:min-h-screen h-[1208px] font-battambang bg-[url('/images/bldrc/bg-blindado-mobile.webp')] md:bg-[url('/images/bldrc/bg-blindado.webp')]"
       >
         <div
           className={`lg:container mx-auto md:px-4 pb-10 relative lg:w-[1080px] w-full`}
@@ -73,6 +73,7 @@ export default function HeroSection({
                 <div className="w-full">00000</div>
               )}
             </div>
+
             <div className="space-y-4 md:max-w-[486px] max-w-[420px] mx-auto md:mx-0 px-4 md:px-0">
               <LeadCaptureForm
                 formName={formName}

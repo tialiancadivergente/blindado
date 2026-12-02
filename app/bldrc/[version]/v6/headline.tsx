@@ -43,21 +43,20 @@ export const Headline: IHeadline[] = [
     isPicture: false,
     isLogo: true,
     title: (
-      <h1 className={headlineClassName}>
-        Faça seu diagnóstico
-        <br className="hidden 2md:inline" />{" "}
-        de dependência
-        <br className="hidden 2md:inline" />{" "}
-        emocional gratuito
-      </h1>
+      <div className="w-full max-w-[450px] md:max-w-[450px] mx-auto md:mx-0 flex flex-col gap-2 md:gap-5">
+        <span className="text-[#F5C43F] font-bold font-battambang text-base md:text-[22px] leading-snug">
+          Workshop prático, online e gratuito
+        </span>
+
+        <h1 className="font-battambang font-bold text-white text-[22px] leading-[1.3] md:text-[30px] md:leading-[1.33]">
+          DESCUBRA COMO SE LIVRAR DO QUE TE IMPEDIU DE FAZER O QUE VOCÊ
+          GOSTARIA DE TER FEITO EM 2025, MAS NÃO FEZ, MESMO SABENDO COMO FAZER
+        </h1>
+      </div>
     ),
     text: (
-      <p className={subheadlineClassName}>
-        Descubra como aumentar seu nível de Permissão
-        <br className="hidden 2md:inline" />{" "}
-        e entrar em 2026 com resultados reais nas
-        <br className="hidden 2md:inline" />{" "}
-        finanças, nos relacionamentos e na saúde.
+      <p className="font-mulish w-full max-w-[450px] md:max-w-[450px] mx-auto md:mx-0 text-[#F4F0E1] text-[18px] leading-[1.4] md:text-2xl md:leading-[1.3]">
+        Se você não aplicar esse programa, seu ano novo vai ser roubado de novo!
       </p>
     ),
   },
@@ -67,23 +66,20 @@ export const Headline: IHeadline[] = [
     isPicture: false,
     isLogo: true,
     title: (
-      <h1 className={headlineClassName}>
-        Tem gente que estudou
-        <br className="hidden 2md:inline" />{" "}
-        menos, errou mais e
-        <br className="hidden 2md:inline" />{" "}
-        mesmo assim ganha
-        <br className="hidden 2md:inline" />{" "}
-        mais do que você.
-      </h1>
+      <div className="w-full max-w-[450px] md:max-w-[486px] mx-auto md:mx-0 flex flex-col gap-2 md:gap-2">
+        <span className="text-[#F5C43F] font-bold font-mulish text-base md:text-[22px] leading-snug">
+          Workshop prático, online e gratuito
+        </span>
+
+        <h1 className="font-battambang font-bold text-white text-[22px] leading-[1.3] md:text-[30px] md:leading-[1.3]">
+          DESCUBRA COMO SE LIVRAR DO QUE TE IMPEDIU DE FAZER O QUE VOCÊ
+          GOSTARIA DE TER FEITO EM 2025, MAS NÃO FEZ, MESMO SABENDO COMO FAZER
+        </h1>
+      </div>
     ),
     text: (
-      <p className={subheadlineClassName}>
-        Isso tem uma explicação – e você precisa
-        <br className="hidden 2md:inline" />{" "}
-        descobrir qual é se quiser que 2026 seja
-        <br className="hidden 2md:inline" />{" "}
-        finalmente um ano bem-sucedido.
+      <p className="font-mulish w-full max-w-[450px] md:max-w-[486px] mx-auto md:mx-0 text-[#F4F0E1] text-[18px] leading-[1.4] md:text-2xl md:leading-[1.3]">
+        Se você não aplicar esse programa, seu ano novo vai ser roubado de novo!
       </p>
     ),
   },
@@ -93,19 +89,22 @@ export const Headline: IHeadline[] = [
     isPicture: false,
     isLogo: true,
     title: (
-      <h1 className={headlineClassName}>
-        Prepare-se para criar uma
-        <br className="hidden 2md:inline" />{" "}
-        blindagem real na sua vida
-        <br className="hidden 2md:inline" />{" "}
-        financeira, emocional e
-        <br className="hidden 2md:inline" />{" "}
-        física – e parar de travar
-        <br className="hidden 2md:inline" />{" "}
-        no mesmo lugar em 2026.
-      </h1>
+      <div className="w-full max-w-[450px] md:max-w-[486px] mx-auto md:mx-0 flex flex-col gap-2 md:gap-2">
+        <span className="text-[#F5C43F] font-bold font-mulish text-base md:text-[22px] leading-snug">
+          Workshop prático, online e gratuito
+        </span>
+
+        <h1 className="font-battambang font-bold text-white text-[22px] leading-[1.3] md:text-[32px] md:leading-[1.3]">
+          DESCUBRA COMO SE LIVRAR DO QUE TE IMPEDIU DE FAZER O QUE VOCÊ
+          GOSTARIA DE TER FEITO EM 2025, MAS NÃO FEZ, MESMO SABENDO COMO FAZER
+        </h1>
+      </div>
     ),
-    text: null,
+    text: (
+      <p className="font-mulish w-full max-w-[450px] md:max-w-[486px] mx-auto md:mx-0 text-[#F4F0E1] text-[18px] leading-[1.4] md:text-2xl md:leading-[1.3]">
+        Se você não aplicar esse programa, seu ano novo vai ser roubado de novo!
+      </p>
+    ),
   },
 
   {
