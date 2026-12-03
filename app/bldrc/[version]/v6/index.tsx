@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useState, useEffect } from "react";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { type LeadCaptureSubmitData } from "@/app/components/form/lead-capture-form";
 import { Headline } from "./headline"
 import { LEAD_TRACK_CONFIG } from "@/lib/config/lead-track-config";
@@ -21,6 +21,10 @@ import type {
 } from "@/app/modules/lead-capture/lead-capture.model";
 import ContainerTeste from "./container";
 import { saveLeadContact } from "@/lib/lead-contact-storage";
+import {
+  buildV6TrackingContact,
+  publishV6TrackingEvent,
+} from "@/lib/tracking/v6-lead-tracking";
 
 export default function Formv6() {
   const params = useParams();
@@ -70,6 +74,10 @@ export default function Formv6() {
       const { currentUrl, currentPath, currentPage } = getTrackingPageInfo();
       const { utmObject, getUtmValue } = getTrackingUtmInfo();
       const cookies = getTrackingCookies();
+      const trackingContact = await buildV6TrackingContact({
+        email: data.email,
+        phone: data.normalizedPhone,
+      });
 
       const payload: LeadRegistrationPayload = {
         email: data.email,
@@ -104,10 +112,16 @@ export default function Formv6() {
         throw new Error("requestId nao retornado na resposta.");
       }
 
-      if (!saveLeadContact(requestId, { email: data.email, phone: data.normalizedPhone })) {
+      if (!saveLeadContact(requestId, {
+        email: data.email,
+        phone: data.normalizedPhone,
+        trackingVersion: "v6",
+      })) {
         setSubmitError("Nao foi possivel guardar seus dados neste navegador. Habilite o armazenamento para continuar.");
         return;
       }
+
+      await publishV6TrackingEvent("lead_registered_v6", trackingContact);
 
       window.location.href = `/quiz-new/?temperature=${temperatura}&requestId=${encodeURIComponent(
         requestId

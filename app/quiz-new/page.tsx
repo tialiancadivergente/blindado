@@ -25,6 +25,10 @@ import ContainerQuest from "./container";
 import TagManager from "react-gtm-module";
 import { useSearchParams } from "next/navigation";
 import { readLeadContact, removeLeadContact } from "@/lib/lead-contact-storage";
+import {
+  buildV6TrackingContact,
+  publishV6TrackingEvent,
+} from "@/lib/tracking/v6-lead-tracking";
 
 function QuizNewPageContent() {
   const searchParams = useSearchParams();
@@ -39,6 +43,7 @@ function QuizNewPageContent() {
   const [temperature, setTemperature] = useState("f");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [trackingVersion, setTrackingVersion] = useState<"v6" | undefined>();
 
   const mutationCreateLeadScoreStart = useCreateLeadScoreStart();
 
@@ -64,6 +69,7 @@ function QuizNewPageContent() {
     setFormVersionId(formVersionId);
     setLeadRegistrationRequestId(leadRegistrationRequestId);
     setTemperature(temperature);
+    setTrackingVersion(storedContact?.trackingVersion);
     // Keep older form versions working while they migrate to storage.
     setEmail(storedContact?.email || urlParams.get("email") || "");
     setPhone(storedContact?.phone || urlParams.get("phone") || urlParams.get("telefone") || "");
@@ -184,13 +190,17 @@ function QuizNewPageContent() {
     const faixa = resolveFaixaByTotalScore(totalScore);
     const formattedAnswers = formatAnswersForTracking(questions, answers);
 
-    const gtmData = {
+    // Keep the API contract separate from the hash-only V6 dataLayer event.
+    const backendTrackingData = {
       email,
       phone,
       answers: formattedAnswers,
       totalScore,
       faixa,
     };
+    const trackingContact = trackingVersion === "v6"
+      ? await buildV6TrackingContact({ email, phone })
+      : null;
 
     const payload = {
       lead_registration_request_id: leadRegistrationRequestId,
@@ -200,18 +210,24 @@ function QuizNewPageContent() {
       raw_payload: {
         source: "frontend",
         step: "quiz",
-        gtmData,
+        gtmData: backendTrackingData,
       },
     };
 
     await mutationCreateLeadScoreStart.mutateAsync(payload);
     removeLeadContact(leadRegistrationRequestId);
 
-    if (TagManager.dataLayer) {
+    if (trackingContact) {
+      await publishV6TrackingEvent("leadscore", trackingContact, {
+        answers: formattedAnswers,
+        totalScore,
+        faixa,
+      });
+    } else if (TagManager.dataLayer) {
       TagManager.dataLayer({
         dataLayer: {
           event: "leadscore",
-          ...gtmData
+          ...backendTrackingData
         },
       });
     }

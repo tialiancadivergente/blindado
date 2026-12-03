@@ -1,0 +1,49 @@
+<script>
+// GTM Custom HTML setup tag for Lead, sequenced BEFORE the existing Meta Lead tag.
+// Create the three Data Layer Variables below (version 2).
+// On V6 registration pages, initial PageView must initialize the pixel WITHOUT
+// advanced matching until the hashes exist. Meta cannot replace nonempty matching
+// data with a second init. See docs/lead-tracking.md before publishing this tag.
+(function () {
+  if ({{DLV - tracking_version}} !== "v6") return;
+
+  var emailHash = {{DLV - email_sha256}};
+  var phoneHash = {{DLV - phone_sha256}};
+  var hashPattern = /^[a-f0-9]{64}$/;
+  var matching = {};
+
+  if (typeof emailHash === "string" && hashPattern.test(emailHash)) matching.em = emailHash;
+  if (typeof phoneHash === "string" && hashPattern.test(phoneHash)) matching.ph = phoneHash;
+  if (!matching.em && !matching.ph) return;
+
+  // Preserve the existing geographic and external identifiers, without reading
+  // the legacy email/phone cookies or the national phone input.
+  function readCookie(name) {
+    var cookies = document.cookie.split(";");
+    for (var i = 0; i < cookies.length; i++) {
+      var part = cookies[i].trim();
+      if (part.indexOf(name + "=") === 0) {
+        try { return decodeURIComponent(part.slice(name.length + 1)); }
+        catch (error) { return ""; }
+      }
+    }
+    return "";
+  }
+
+  var identifiers = {
+    zp: "FBCep", ct: "FBCidade", st: "FBEstado", country: "FBPais", external_id: "_ga"
+  };
+  for (var key in identifiers) {
+    if (Object.prototype.hasOwnProperty.call(identifiers, key)) {
+      var value = readCookie(identifiers[key]);
+      if (value) matching[key] = value;
+    }
+  }
+
+  // Init updates an empty matching context; it does not emit a conversion.
+  // The existing GTM tag remains responsible for Lead and its event_id.
+  if (typeof window.fbq === "function") {
+    window.fbq("init", "1420692253182696", matching);
+  }
+})();
+</script>

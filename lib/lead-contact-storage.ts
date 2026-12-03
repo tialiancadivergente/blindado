@@ -1,6 +1,7 @@
 export interface LeadContact {
   email: string;
   phone: string;
+  trackingVersion?: "v6";
 }
 
 const KEY_PREFIX = "lead-track:contact:";
@@ -42,7 +43,12 @@ export function saveLeadContact(requestId: string, contact: LeadContact): boolea
   if (!storage || !requestId.trim()) return false;
   try {
     clearExpiredContacts(storage);
-    const entry = { email: contact.email, phone: contact.phone, expiresAt: Date.now() + TTL_MS };
+    const entry = {
+      email: contact.email,
+      phone: contact.phone,
+      ...(contact.trackingVersion === "v6" ? { trackingVersion: "v6" as const } : {}),
+      expiresAt: Date.now() + TTL_MS,
+    };
     if (!isValidEntry(entry)) return false;
     storage.setItem(KEY_PREFIX + requestId, JSON.stringify(entry));
     return true;
@@ -58,7 +64,11 @@ export function readLeadContact(requestId: string): LeadContact | null {
   try {
     clearExpiredContacts(storage);
     const entry: unknown = JSON.parse(storage.getItem(KEY_PREFIX + requestId) || "null");
-    return isValidEntry(entry) ? { email: entry.email, phone: entry.phone } : null;
+    return isValidEntry(entry) ? {
+      email: entry.email,
+      phone: entry.phone,
+      ...(entry.trackingVersion === "v6" ? { trackingVersion: "v6" as const } : {}),
+    } : null;
   } catch {
     return null;
   }

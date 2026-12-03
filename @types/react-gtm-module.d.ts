@@ -1,6 +1,7 @@
 declare module 'react-gtm-module' {
   interface TagManagerArgs {
     gtmId: string;
+    dataLayer?: Record<string, unknown>;
     dataLayerName?: string;
     auth?: string;
     preview?: string;
