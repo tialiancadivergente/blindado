@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:tracking": "node --test tests/v6-lead-tracking.test.mjs"
+    "test:tracking": "node --test tests/v6-lead-tracking.test.mjs",
+    "test:capture-lookup": "node --test tests/capture-lookup.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
