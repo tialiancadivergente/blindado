@@ -2,6 +2,7 @@
 
 import Formv5 from "@/app/bldrc/[version]/v5";
 import Formv6 from "@/app/bldrc/[version]/v6";
+import Formv7 from "@/app/bldrc/[version]/v7";
 import SplashScreenV4 from "@/app/components/SplashScreen/SplashScreenV4";
 import VersionRenderer from "@/components/version-renderer";
 import { useParams } from "next/navigation";
@@ -25,6 +26,14 @@ export default function Home() {
     return (
       <SplashScreenV4>
         <Formv6 />
+      </SplashScreenV4>
+    );
+  }
+
+  if (version === "v7") {
+    return (
+      <SplashScreenV4>
+        <Formv7 />
       </SplashScreenV4>
     );
   }
