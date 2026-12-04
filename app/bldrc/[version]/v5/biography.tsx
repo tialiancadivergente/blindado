@@ -78,14 +78,14 @@ export default function Biography() {
                 Terapeuta, empresário, escritor e pesquisador, Elton tem a
                 habilidade rara de te mostrar o que ninguém conseguiu e
                 te fazer entender, de forma simples e direta, o que
-                precisa mudar para 2026 não ser apenas mais um ano.
+                precisa mudar para 2027 não ser apenas mais um ano.
               </p>
 
               <p>
                 Se você vem se esforçando, tentando mudar e mesmo assim
                 sente que está sempre no mesmo lugar, talvez tudo o que
                 você precise hoje seja exatamente isso: um encontro com
-                ele no Blindado 2026.
+                ele no Blindado 2027.
               </p>
 
               <p>

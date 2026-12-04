@@ -81,7 +81,7 @@ export const Headline: IHeadline[] = [
       <p className={subheadlineClassName}>
         Isso tem uma explicação – e você precisa
         <br className="hidden 2md:inline" />{" "}
-        descobrir qual é se quiser que 2026 seja
+        descobrir qual é se quiser que 2027 seja
         <br className="hidden 2md:inline" />{" "}
         finalmente um ano bem-sucedido.
       </p>
@@ -102,7 +102,7 @@ export const Headline: IHeadline[] = [
         <br className="hidden 2md:inline" />{" "}
         física – e parar de travar
         <br className="hidden 2md:inline" />{" "}
-        no mesmo lugar em 2026.
+        no mesmo lugar em 2027.
       </h1>
     ),
     text: null,
@@ -125,7 +125,7 @@ export const Headline: IHeadline[] = [
     ),
     text: (
       <p className={subheadlineClassName}>
-        Se 2025 passou e sua vida continua
+        Se 2026 passou e sua vida continua
         <br className="hidden 2md:inline" />{" "}
         praticamente igual, o problema não é falta
         <br className="hidden 2md:inline" />{" "}
@@ -147,6 +147,11 @@ export const Headline: IHeadline[] = [
         E isso não é injustiça.
       </h1>
     ),
-    text: description,
+    text: (
+      <p className={subheadlineClassName}>
+        Descubra quais padrões invisíveis travam o seu financeiro e aprenda
+        como superá-los no Blindado 2027.
+      </p>
+    ),
   },
 ];
