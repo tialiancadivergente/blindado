@@ -22,13 +22,13 @@ import {
   resolveQuestTesteWhatsappUrl,
 } from "@/lib/config/quest-config";
 import ContainerQuest from "./container";
-import TagManager from "react-gtm-module";
 import { useSearchParams } from "next/navigation";
 import { readLeadContact, removeLeadContact } from "@/lib/lead-contact-storage";
 import {
-  buildV6TrackingContact,
-  publishV6TrackingEvent,
-} from "@/lib/tracking/v6-lead-tracking";
+  buildLeadTrackingContact,
+  publishLeadTrackingEvent,
+} from "@/lib/tracking/lead-meta-tracking";
+import type { LeadAttribution, LeadTrackingVersion } from "@/lib/tracking/lead-tracking-context";
 
 function QuizNewPageContent() {
   const searchParams = useSearchParams();
@@ -43,7 +43,8 @@ function QuizNewPageContent() {
   const [temperature, setTemperature] = useState("f");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [trackingVersion, setTrackingVersion] = useState<"v6" | undefined>();
+  const [trackingVersion, setTrackingVersion] = useState<LeadTrackingVersion>("legacy");
+  const [attribution, setAttribution] = useState<LeadAttribution>();
 
   const mutationCreateLeadScoreStart = useCreateLeadScoreStart();
 
@@ -69,7 +70,8 @@ function QuizNewPageContent() {
     setFormVersionId(formVersionId);
     setLeadRegistrationRequestId(leadRegistrationRequestId);
     setTemperature(temperature);
-    setTrackingVersion(storedContact?.trackingVersion);
+    setTrackingVersion(storedContact?.trackingVersion || "legacy");
+    setAttribution(storedContact?.attribution);
     // Keep older form versions working while they migrate to storage.
     setEmail(storedContact?.email || urlParams.get("email") || "");
     setPhone(storedContact?.phone || urlParams.get("phone") || urlParams.get("telefone") || "");
@@ -190,7 +192,7 @@ function QuizNewPageContent() {
     const faixa = resolveFaixaByTotalScore(totalScore);
     const formattedAnswers = formatAnswersForTracking(questions, answers);
 
-    // Keep the API contract separate from the hash-only V6 dataLayer event.
+    // The operational API keeps its contract; the dataLayer receives only contact hashes.
     const backendTrackingData = {
       email,
       phone,
@@ -198,9 +200,7 @@ function QuizNewPageContent() {
       totalScore,
       faixa,
     };
-    const trackingContact = trackingVersion === "v6"
-      ? await buildV6TrackingContact({ email, phone })
-      : null;
+    const trackingContact = await buildLeadTrackingContact({ email, phone }, trackingVersion);
 
     const payload = {
       lead_registration_request_id: leadRegistrationRequestId,
@@ -217,20 +217,15 @@ function QuizNewPageContent() {
     await mutationCreateLeadScoreStart.mutateAsync(payload);
     removeLeadContact(leadRegistrationRequestId);
 
-    if (trackingContact) {
-      await publishV6TrackingEvent("leadscore", trackingContact, {
+    await publishLeadTrackingEvent("leadscore", trackingContact, {
+      requestId: leadRegistrationRequestId,
+      attribution,
+      score: {
         answers: formattedAnswers,
         totalScore,
         faixa,
-      });
-    } else if (TagManager.dataLayer) {
-      TagManager.dataLayer({
-        dataLayer: {
-          event: "leadscore",
-          ...backendTrackingData
-        },
-      });
-    }
+      },
+    });
   };
 
   const handleNext = async () => {

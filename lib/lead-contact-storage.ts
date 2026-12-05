@@ -1,11 +1,24 @@
+import { readLeadAttribution, type LeadAttribution, type LeadTrackingVersion } from "./tracking/lead-tracking-context";
+
 export interface LeadContact {
   email: string;
   phone: string;
-  trackingVersion?: "v6";
+  trackingVersion?: LeadTrackingVersion;
+  attribution?: LeadAttribution;
 }
 
 const KEY_PREFIX = "lead-track:contact:";
 const TTL_MS = 30 * 60 * 1000;
+
+function trackingDetails(contact: { trackingVersion?: unknown; attribution?: unknown }): Pick<LeadContact, "trackingVersion" | "attribution"> {
+  const version = contact.trackingVersion;
+  const attribution = readLeadAttribution(contact.attribution);
+  return {
+    ...(version === "v5" || version === "v6" || version === "v7" || version === "legacy"
+      ? { trackingVersion: version } : {}),
+    ...(attribution ? { attribution } : {}),
+  };
+}
 
 function getStorage(): Storage | null {
   try {
@@ -46,7 +59,7 @@ export function saveLeadContact(requestId: string, contact: LeadContact): boolea
     const entry = {
       email: contact.email,
       phone: contact.phone,
-      ...(contact.trackingVersion === "v6" ? { trackingVersion: "v6" as const } : {}),
+      ...trackingDetails(contact),
       expiresAt: Date.now() + TTL_MS,
     };
     if (!isValidEntry(entry)) return false;
@@ -67,7 +80,7 @@ export function readLeadContact(requestId: string): LeadContact | null {
     return isValidEntry(entry) ? {
       email: entry.email,
       phone: entry.phone,
-      ...(entry.trackingVersion === "v6" ? { trackingVersion: "v6" as const } : {}),
+      ...trackingDetails(entry),
     } : null;
   } catch {
     return null;

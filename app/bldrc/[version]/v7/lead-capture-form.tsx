@@ -80,9 +80,10 @@ export function LeadCaptureForm({
     handleSubmit,
     watch,
     setValue,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isValid },
   } = useForm<LeadCaptureFormValues>({
     resolver: zodResolver(leadCaptureFormSchema),
+    mode: "onChange",
     defaultValues: {
       email: "",
       ddi: "+55",
@@ -92,6 +93,7 @@ export function LeadCaptureForm({
   });
 
   const ddi = watch("ddi");
+  const hasPhone = /\d/.test(watch("whatsapp"));
 
   const submitHandler: SubmitHandler<LeadCaptureFormValues> = async (values) => {
     await onSubmit({
@@ -163,8 +165,8 @@ export function LeadCaptureForm({
 
       <button
         type="submit"
-        className={buttonClassName}
-        disabled={isSubmitting}
+        className={cn(buttonClassName, "disabled:cursor-not-allowed disabled:opacity-50")}
+        disabled={!isValid || !hasPhone || isSubmitting}
       >
         <span>
           {isSubmitting ? submittingLabel : submitLabel}
