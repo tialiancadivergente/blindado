@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useState, useEffect } from "react";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { type LeadCaptureSubmitData } from "@/app/components/form/lead-capture-form";
 import { Headline } from "./headline"
 import { LEAD_TRACK_CONFIG } from "@/lib/config/lead-track-config";
@@ -21,6 +21,8 @@ import type {
 } from "@/app/modules/lead-capture/lead-capture.model";
 import ContainerTeste from "./container";
 import { saveLeadContact } from "@/lib/lead-contact-storage";
+import { getLeadAttribution } from "@/lib/tracking/lead-tracking-context";
+import { buildLeadTrackingContact, publishLeadTrackingEvent } from "@/lib/tracking/lead-meta-tracking";
 
 export default function Formv7() {
   const params = useParams();
@@ -70,6 +72,11 @@ export default function Formv7() {
       const { currentUrl, currentPath, currentPage } = getTrackingPageInfo();
       const { utmObject, getUtmValue } = getTrackingUtmInfo();
       const cookies = getTrackingCookies();
+      const attribution = getLeadAttribution();
+      const trackingContact = await buildLeadTrackingContact({
+        email: data.email,
+        phone: data.normalizedPhone,
+      }, "v7");
 
       const payload: LeadRegistrationPayload = {
         email: data.email,
@@ -104,10 +111,17 @@ export default function Formv7() {
         throw new Error("requestId nao retornado na resposta.");
       }
 
-      if (!saveLeadContact(requestId, { email: data.email, phone: data.normalizedPhone })) {
+      if (!saveLeadContact(requestId, {
+        email: data.email,
+        phone: data.normalizedPhone,
+        trackingVersion: "v7",
+        attribution,
+      })) {
         setSubmitError("Nao foi possivel guardar seus dados neste navegador. Habilite o armazenamento para continuar.");
         return;
       }
+
+      await publishLeadTrackingEvent("lead_registered", trackingContact, { requestId, attribution });
 
       window.location.href = `/quiz-new/?temperature=${temperatura}&requestId=${encodeURIComponent(
         requestId

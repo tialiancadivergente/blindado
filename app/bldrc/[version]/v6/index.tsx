@@ -21,10 +21,11 @@ import type {
 } from "@/app/modules/lead-capture/lead-capture.model";
 import ContainerTeste from "./container";
 import { saveLeadContact } from "@/lib/lead-contact-storage";
+import { getLeadAttribution } from "@/lib/tracking/lead-tracking-context";
 import {
-  buildV6TrackingContact,
-  publishV6TrackingEvent,
-} from "@/lib/tracking/v6-lead-tracking";
+  buildLeadTrackingContact,
+  publishLeadTrackingEvent,
+} from "@/lib/tracking/lead-meta-tracking";
 
 export default function Formv6() {
   const params = useParams();
@@ -74,10 +75,11 @@ export default function Formv6() {
       const { currentUrl, currentPath, currentPage } = getTrackingPageInfo();
       const { utmObject, getUtmValue } = getTrackingUtmInfo();
       const cookies = getTrackingCookies();
-      const trackingContact = await buildV6TrackingContact({
+      const attribution = getLeadAttribution();
+      const trackingContact = await buildLeadTrackingContact({
         email: data.email,
         phone: data.normalizedPhone,
-      });
+      }, "v6");
 
       const payload: LeadRegistrationPayload = {
         email: data.email,
@@ -116,12 +118,13 @@ export default function Formv6() {
         email: data.email,
         phone: data.normalizedPhone,
         trackingVersion: "v6",
+        attribution,
       })) {
         setSubmitError("Nao foi possivel guardar seus dados neste navegador. Habilite o armazenamento para continuar.");
         return;
       }
 
-      await publishV6TrackingEvent("lead_registered_v6", trackingContact);
+      await publishLeadTrackingEvent("lead_registered", trackingContact, { requestId, attribution });
 
       window.location.href = `/quiz-new/?temperature=${temperatura}&requestId=${encodeURIComponent(
         requestId

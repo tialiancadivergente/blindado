@@ -3,15 +3,33 @@
 import { useEffect } from "react";
 import TagManager from "react-gtm-module";
 import useUserIP from "../hooks/useUserIP";
-import { readLeadContact } from "@/lib/lead-contact-storage";
-import { buildV6TrackingContact } from "@/lib/tracking/v6-lead-tracking";
+import { useParams, usePathname } from "next/navigation";
+import { buildLeadTrackingBootstrap } from "@/lib/tracking/lead-tracking-bootstrap";
+import { getLeadTrackingContext } from "@/lib/tracking/lead-tracking-context";
 
+const initializedGtmIds = new Set<string>();
 
 const GoogleTagManager = () => {
+    const { temperature, slug } = useParams();
+    const pathname = usePathname();
+    const temperatureParam = Array.isArray(temperature) ? temperature[0] : temperature;
+    const slugKey = (Array.isArray(slug) ? slug : slug ? [slug] : []).join("/");
     const userIp = useUserIP(); // Captura o IP no carregamento
     console.log('meu ip =>', userIp);
     useEffect(() => {
-        const defaultGtmId = 'GTM-KDPHP732';
+        const defaultGtmId = 'GTM-PT8FKTDN';
+        const oroOrgGtmId = 'GTM-KDPHP732';
+        // The quiz carries temperature in the query, rather than a dynamic route segment.
+        const quizTemperature = /^\/quiz-new\/?$/.test(window.location.pathname)
+            ? new URLSearchParams(window.location.search).get('temperature') : null;
+        const normalizedTemperature = (temperatureParam || quizTemperature || '').toLowerCase();
+        const normalizedSlug = slugKey ? slugKey.toLowerCase().split('/') : [];
+        const isNomineesSlug = normalizedSlug.length === 1 && normalizedSlug[0] === 'nominees';
+
+        if (isNomineesSlug) {
+            console.log('gtmId =====> ', '');
+            return;
+        }
 
         const getGtmIdByHostname = (hostname: string) => {
             // Normaliza host (ignora porta, se houver)
@@ -22,9 +40,9 @@ const GoogleTagManager = () => {
 
             // Mapeamento por subdomínio específico
             const map: Record<string, string> = {
-                mt: 'GTM-PT8FKTDN',
-                gg: 'GTM-PT8FKTDN',
-                tt: 'GTM-PT8FKTDN',
+                mt: 'GTM-K72SR8R4',
+                gg: 'GTM-NNCP73G5',
+                tt: 'GTM-WD86PJNQ',
             };
 
             // Se houver correspondência exata para o primeiro label, usa-a
@@ -34,28 +52,45 @@ const GoogleTagManager = () => {
             return defaultGtmId;
         };
 
-        const host = typeof window !== 'undefined' ? window.location.hostname : '';
-        const gtmId = host ? getGtmIdByHostname(host) : defaultGtmId;
-        console.log('gtmId =====> ', gtmId)
-        const initializeTagManager = async () => {
-            const requestId = new URLSearchParams(window.location.search).get("requestId");
-            const contact = /^\/quiz-new\/?$/.test(window.location.pathname) && requestId
-                ? readLeadContact(requestId)
-                : null;
-            const isV6 = /^\/bldrc\/v6(?:\/|$)/.test(window.location.pathname)
-                || contact?.trackingVersion === "v6";
-
-            if (isV6) {
-                // Seed matching data before gtm.js/PageView, including after the quiz redirect.
-                const dataLayer = await buildV6TrackingContact(contact ?? { email: "", phone: "" });
-                TagManager.initialize({ gtmId, dataLayer: { ...dataLayer } });
-            } else {
-                TagManager.initialize({ gtmId });
-            }
+        const getGtmIdByPathname = () => {
+            const isEligibleTemperature = normalizedTemperature === 'o' || normalizedTemperature === 'org';
+            if (isEligibleTemperature) return oroOrgGtmId;
+            return defaultGtmId;
         };
 
-        void initializeTagManager();
-    }, []);
+        const host = typeof window !== 'undefined' ? window.location.hostname : '';
+        const gtmIdByPath = getGtmIdByPathname();
+        const gtmId = gtmIdByPath !== defaultGtmId
+            ? gtmIdByPath
+            : host
+                ? getGtmIdByHostname(host)
+                : defaultGtmId;
+        console.log('gtmId =====> ', gtmId)
+        let cancelled = false;
+        const initialize = async () => {
+            const dataLayer = await buildLeadTrackingBootstrap();
+            if (cancelled) return;
+            // A client-side navigation out of this flow must not retain its matching context.
+            const context = dataLayer || (initializedGtmIds.size ? {
+                ...getLeadTrackingContext(),
+                tracking_schema: null,
+                tracking_version: null,
+                meta_pixel_id: null,
+                email_sha256: null,
+                phone_sha256: null,
+                meta_user_data: { em: null, ph: null },
+                event_id: null,
+            } : undefined);
+            if (initializedGtmIds.has(gtmId)) {
+                if (context) TagManager.dataLayer?.({ dataLayer: context });
+                return;
+            }
+            TagManager.initialize({ gtmId, ...(context ? { dataLayer: context } : {}) });
+            initializedGtmIds.add(gtmId);
+        };
+        void initialize().catch((error) => console.error("Erro ao inicializar GTM:", error));
+        return () => { cancelled = true; };
+    }, [pathname, temperatureParam, slugKey]);
 
     return null; // Esse componente não precisa renderizar nada
 };

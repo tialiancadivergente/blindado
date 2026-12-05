@@ -1,14 +1,16 @@
 <script>
 // GTM Custom HTML setup tag for Lead, sequenced BEFORE the existing Meta Lead tag.
-// Create the three Data Layer Variables below (version 2).
-// On V6 registration pages, initial PageView must initialize the pixel WITHOUT
+// Create the Data Layer Variables below (version 2).
+// On registration pages, initial PageView must initialize the pixel WITHOUT
 // advanced matching until the hashes exist. Meta cannot replace nonempty matching
 // data with a second init. See docs/lead-tracking.md before publishing this tag.
 (function () {
-  if ({{DLV - tracking_version}} !== "v6") return;
+  if ({{DLV - tracking_schema}} !== "lead-v1") return;
 
   var emailHash = {{DLV - email_sha256}};
   var phoneHash = {{DLV - phone_sha256}};
+  var pixelId = {{DLV - meta_pixel_id}};
+  if (typeof pixelId !== "string" || !/^[0-9]+$/.test(pixelId)) return;
   var hashPattern = /^[a-f0-9]{64}$/;
   var matching = {};
 
@@ -43,7 +45,7 @@
   // Init updates an empty matching context; it does not emit a conversion.
   // The existing GTM tag remains responsible for Lead and its event_id.
   if (typeof window.fbq === "function") {
-    window.fbq("init", "1420692253182696", matching);
+    window.fbq("init", pixelId, matching);
   }
 })();
 </script>
