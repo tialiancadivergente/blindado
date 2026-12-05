@@ -270,7 +270,7 @@ export default function ContainerQuest({
           className="text-gray-400 text-sm md:text-base text-center"
           style={{ color: "#fff", fontFamily: '"Roboto", Sans-serif' }}
         >
-          © 2023. All rights reserved. Politica de Privacidade.
+          © 2027. All rights reserved. Politica de Privacidade.
         </p>
       </footer>
     </div>

@@ -16,8 +16,7 @@ const subheadlineClassName =
 
 const description = (
   <p className={subheadlineClassName}>
-    Descubra quais padrões invisíveis travam o seu financeiro e aprenda
-    como superá-los na Última Edição do Resgate dos Otimistas.
+    Descubra quais padrões invisíveis travam o seu financeiro e aprenda como superá-los no 2027 blindado
   </p>
 );
 
@@ -55,7 +54,7 @@ export const Headline: IHeadline[] = [
       <p className={subheadlineClassName}>
         Descubra como aumentar seu nível de Permissão
         <br className="hidden 2md:inline" />{" "}
-        e entrar em 2026 com resultados reais nas
+        e entrar em 2027 com resultados reais nas
         <br className="hidden 2md:inline" />{" "}
         finanças, nos relacionamentos e na saúde.
       </p>
