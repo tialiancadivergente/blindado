@@ -38,7 +38,7 @@ export default function HeroSection({
             >
               <Image
                 src="/images/bldrc/logo_blindado_2027.png"
-                alt="Logotipo Resgate dos otimistas"
+                alt="Logotipo 2027 Blindado"
                 width={134}
                 height={72}
                 priority

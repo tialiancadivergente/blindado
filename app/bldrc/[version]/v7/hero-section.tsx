@@ -29,7 +29,7 @@ export default function HeroSection({
         <div className="hidden md:block absolute left-[calc(var(--hero-unit)*1206)] top-[calc(var(--hero-unit)*475)]">
           <Image
             src="/v7/logo_desktop.png"
-            alt="Blindado 2027"
+            alt="Logotipo 2027 Blindado"
             width={384}
             height={170}
             priority
@@ -42,7 +42,7 @@ export default function HeroSection({
           <div className="md:hidden flex items-center justify-center gap-[calc(var(--hero-unit)*16)] bg-[#C0964B] rounded-t-[calc(var(--hero-unit)*16)] w-[calc(var(--hero-unit)*416)] ml-[calc(var(--hero-unit)*-16)] min-h-[calc(var(--hero-unit)*104)] px-[calc(var(--hero-unit)*22)]">
             <Image
               src="/v7/logo_mobile.png"
-              alt="Blindado 2027"
+              alt="Logotipo 2027 Blindado"
               width={116}
               height={60}
               priority

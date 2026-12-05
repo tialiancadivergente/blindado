@@ -40,7 +40,7 @@ export default function Footer() {
 				<div className="flex flex-col items-center lg:items-start">
 					<div className="flex items-center gap-2">
 						<Link
-							href="https://bldrc.aliancadivergente.com.br/politica-de-privacidade"
+							href="https://bld.aliancadivergente.com.br/politica-de-privacidade"
 							target="_blank"
 							rel="noopener noreferrer"
 							className="font-raleway text-[14px] leading-[135%] text-white transition-colors duration-200 hover:text-[#C0964B]"
@@ -53,7 +53,7 @@ export default function Footer() {
 						</span>
 
 						<Link
-							href="https://bldrc.aliancadivergente.com.br/termos-de-uso"
+							href="https://bld.aliancadivergente.com.br/termos-de-uso"
 							target="_blank"
 							rel="noopener noreferrer"
 							className="font-raleway text-[14px] leading-[135%] text-white transition-colors duration-200 hover:text-[#C0964B]"
