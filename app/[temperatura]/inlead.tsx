@@ -1998,7 +1998,7 @@ export default function QuizFormInlead() {
 
       <footer className="py-4 text-center text-xs text-gray-500">
         <p>
-          © 2025. All rights reserved. Política de Privacidade.
+          © 2027. All rights reserved. Política de Privacidade.
         </p>
       </footer>
     </div>

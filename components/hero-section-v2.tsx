@@ -1295,7 +1295,7 @@ export default function HeroSectionV2() {
             <div className={`border-t ${isDark ? "border-white/20" : "border-[#07242C]"} my-10 w-full`}/>
             <div className={`text-${isDark ? "white" : "[#07242c]"} text-center flex flex-col items-center justify-center text-[12px]`}>
               <p>
-                Copyright © 2025. O Resgate Dos Otimistas.
+                Copyright © 2027. O Resgate Dos Otimistas.
               </p>
               <p>
                 Todos os direitos reservados.

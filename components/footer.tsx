@@ -21,7 +21,7 @@ export default function Footer() {
 				"
 			>
 				<div className="hidden font-raleway text-[14px] font-normal leading-[135%] text-white lg:block lg:text-left">
-					<p>COPYRIGHT © 2026 Blindado.</p>
+					<p>COPYRIGHT © 2027 Blindado.</p>
 					<p>Todos os direitos reservados.</p>
 				</div>
 
@@ -37,7 +37,7 @@ export default function Footer() {
 				</Link>
 
 				<div className="block text-center font-raleway text-[14px] font-normal leading-[135%] text-white lg:hidden">
-					<p>COPYRIGHT © 2026 Blindado.</p>
+					<p>COPYRIGHT © 2027 Blindado.</p>
 					<p>Todos os direitos reservados.</p>
 				</div>
 

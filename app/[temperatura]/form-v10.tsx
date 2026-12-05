@@ -723,7 +723,7 @@ export default function Formv10() {
           </div>
           <div className="text-center text-[#f4f0e1] text-xs md:text-sm font-serif tracking-wide pb-6">
             <div className={`${isDark ? "text-[#f4f0e1]" : "text-[#07242c]"}`}>
-              COPYRIGHT © 2025. O RESGATE DOS OTIMISTAS.
+              COPYRIGHT © 2027. O RESGATE DOS OTIMISTAS.
             </div>
             <div className={`${isDark ? "text-[#f4f0e1]" : "text-[#07242c]"}`}>
               TODOS OS DIREITOS RESERVADOS.

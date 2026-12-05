@@ -79,7 +79,7 @@ export default function Quiz() {
             </Button>
           </div>
 
-          <p className="text-gray-400 text-sm">© 2023. All rights reserved. Política de Privacidade.</p>
+          <p className="text-gray-400 text-sm">© 2027. All rights reserved. Política de Privacidade.</p>
         </div>
       </div>
     )
@@ -152,7 +152,7 @@ export default function Quiz() {
           </Button>
         </div>
 
-        <p className="text-gray-400 text-sm">© 2023. All rights reserved. Política de Privacidade.</p>
+        <p className="text-gray-400 text-sm">© 2027. All rights reserved. Política de Privacidade.</p>
       </div>
     </div>
   )
