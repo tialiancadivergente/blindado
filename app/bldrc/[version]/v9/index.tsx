@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useState, useEffect } from "react";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { type LeadCaptureSubmitData } from "@/app/components/form/lead-capture-form";
 import { LEAD_TRACK_CONFIG } from "@/lib/config/lead-track-config";
 import {
@@ -15,8 +15,6 @@ import {
   type NormalizedTemperature,
 } from "@/lib/temperature-utils";
 import { useCreateLeadCapture } from "@/app/modules/lead-capture/hook/use-create-lead-capture";
-import { useCaptacaoOroWebhook } from "@/app/modules/lead-capture/hook/use-captacao-oro-webhook";
-import { buildCaptacaoOroPayload } from "@/lib/webhooks/captacao-oro";
 import { formatRequestErrorMessage } from "@/app/modules/format-request-error-message";
 import type {
   LeadRegistrationPayload,
@@ -24,10 +22,11 @@ import type {
 import ContainerTeste from "./container";
 import { Headline } from "./headline";
 import { saveLeadContact } from "@/lib/lead-contact-storage";
+import { getLeadAttribution } from "@/lib/tracking/lead-tracking-context";
+import { buildLeadTrackingContact, publishLeadTrackingEvent } from "@/lib/tracking/lead-meta-tracking";
 
 export default function Formv9() {
   const params = useParams();
-  const searchParams = useSearchParams();
   const [titleRedLine, setTitleRedLine] = useState<React.ReactNode | null>(
     null
   );
@@ -50,9 +49,6 @@ export default function Formv9() {
   const internationalTagId = tag_id_International(region);
 
   const mutationCreate = useCreateLeadCapture();
-  const mutationCaptacaoOro = useCaptacaoOroWebhook({
-    international: Boolean(internationalTagId),
-  });
 
   useEffect(() => {
     if (params && params.temperature) {
@@ -87,6 +83,7 @@ export default function Formv9() {
       const { currentUrl, currentPath, currentPage } = getTrackingPageInfo();
       const { utmObject, getUtmValue } = getTrackingUtmInfo();
       const cookies = getTrackingCookies();
+      const attribution = getLeadAttribution();
 
       const payload: LeadRegistrationPayload = {
         email: data.email,
@@ -115,27 +112,28 @@ export default function Formv9() {
 
       const response = await mutationCreate.mutateAsync(payload);
 
+      if (response.status !== 202) {
+        throw new Error("Cadastro nao aceito pelo servidor.");
+      }
+
       const requestId = response.data?.requestId;
 
       if (!requestId) {
         throw new Error("requestId nao retornado na resposta.");
       }
 
-      try {
-        const captacaoOroPayload = buildCaptacaoOroPayload({
-          launch,
-          season,
-          temperatura,
-          lead: { phone: data.normalizedPhone, email: data.email },
-          getUtmValue,
-        });
+      const trackingContact = await buildLeadTrackingContact({
+        email: data.email,
+        phone: data.normalizedPhone,
+      }, "v9");
+      await publishLeadTrackingEvent("lead_registered", trackingContact, { requestId, attribution });
 
-        await mutationCaptacaoOro.mutateAsync(captacaoOroPayload);
-      } catch {
-        console.warn("Falha na automacao de captacao ORO. Continuando para o quiz.");
-      }
-
-      if (!saveLeadContact(requestId, { email: data.email, phone: data.normalizedPhone })) {
+      if (!saveLeadContact(requestId, {
+        email: data.email,
+        phone: data.normalizedPhone,
+        trackingVersion: "v9",
+        attribution,
+      })) {
         setSubmitError("Nao foi possivel guardar seus dados neste navegador. Habilite o armazenamento para continuar.");
         return;
       }

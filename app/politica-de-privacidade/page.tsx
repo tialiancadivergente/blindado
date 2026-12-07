@@ -22,7 +22,7 @@ export default function PoliticaDePrivacidade() {
           </p>
 
           <p>
-            A <strong>AEON LTDA</strong> valoriza a privacidade e tem o compromisso de proteger e processar suas informações pessoais de forma responsável. Esta declaração de privacidade descreve como a <strong>AEON LTDA</strong> coleta, utiliza e compartilha suas informações.
+            A <strong>ALIANCA DIVERGENTE LTDA</strong> valoriza a privacidade e tem o compromisso de proteger e processar suas informações pessoais de forma responsável. Esta declaração de privacidade descreve como a <strong>ALIANCA DIVERGENTE LTDA</strong> coleta, utiliza e compartilha suas informações.
           </p>
 
           <p>
@@ -46,7 +46,7 @@ export default function PoliticaDePrivacidade() {
           </h2>
 
           <p>
-            Para que seja possível entregar os nossos serviços e proporcionar uma melhor experiência de navegação, a <strong>AEON LTDA</strong> coletará dos Usuários alguns dados pessoais quando efetuarem o cadastro ou estiverem navegando na plataforma. Todos os dados coletados são utilizados apenas para as finalidades de prestação dos serviços oferecidos pela <strong>AEON LTDA</strong> e para as finalidades descritas nesta Política.
+            Para que seja possível entregar os nossos serviços e proporcionar uma melhor experiência de navegação, a <strong>ALIANCA DIVERGENTE LTDA</strong> coletará dos Usuários alguns dados pessoais quando efetuarem o cadastro ou estiverem navegando na plataforma. Todos os dados coletados são utilizados apenas para as finalidades de prestação dos serviços oferecidos pela <strong>ALIANCA DIVERGENTE LTDA</strong> e para as finalidades descritas nesta Política.
           </p>
 
           <p>
@@ -70,7 +70,7 @@ export default function PoliticaDePrivacidade() {
           </p>
 
           <p>
-            Algumas transações on-line podem envolver chamadas telefônicas realizadas entre a <strong>AEON LTDA</strong> e o titular dos dados. Também podem envolver bate-papos on-line via WhatsApp.
+            Algumas transações on-line podem envolver chamadas telefônicas realizadas entre a <strong>ALIANCA DIVERGENTE LTDA</strong> e o titular dos dados. Também podem envolver bate-papos on-line via WhatsApp.
           </p>
 
           <p>
@@ -86,7 +86,7 @@ export default function PoliticaDePrivacidade() {
           </p>
 
           <p>
-            Você também será adicionado a um infoproduto <strong>AEON LTDA</strong>: esse é um grupo no WhatsApp com outros alunos, cuja troca de informações pessoais nesse ambiente não é de responsabilidade do "Controlador".
+            Você também será adicionado a um infoproduto <strong>ALIANCA DIVERGENTE LTDA</strong>: esse é um grupo no WhatsApp com outros alunos, cuja troca de informações pessoais nesse ambiente não é de responsabilidade do "Controlador".
           </p>
 
           <p>

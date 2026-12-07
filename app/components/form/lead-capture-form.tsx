@@ -21,6 +21,7 @@ export interface LeadCaptureFormProps {
   phoneInputClassName: string;
   buttonClassName: string;
   defaultValues?: Partial<LeadCaptureFormValues>;
+  disableUntilValid?: boolean;
   submitLabel?: string;
   submittingLabel?: string;
   submitError?: string | null;
@@ -70,6 +71,7 @@ export function LeadCaptureForm({
   phoneInputClassName,
   buttonClassName,
   defaultValues,
+  disableUntilValid = false,
   submitLabel = "QUERO SER LIVRE",
   submittingLabel = "ENVIANDO...",
   submitError,
@@ -80,9 +82,10 @@ export function LeadCaptureForm({
     handleSubmit,
     watch,
     setValue,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isValid },
   } = useForm<LeadCaptureFormValues>({
     resolver: zodResolver(leadCaptureFormSchema),
+    mode: disableUntilValid ? "onChange" : "onSubmit",
     defaultValues: {
       email: "",
       ddi: "+55",
@@ -92,6 +95,7 @@ export function LeadCaptureForm({
   });
 
   const ddi = watch("ddi");
+  const hasPhone = /\d/.test(watch("whatsapp"));
 
   const submitHandler: SubmitHandler<LeadCaptureFormValues> = async (values) => {
     await onSubmit({
@@ -110,6 +114,8 @@ export function LeadCaptureForm({
       <div>
         <Input
           id="form-field-email"
+          type="email"
+          autoComplete="email"
           placeholder="Seu melhor e-mail"
           className={emailInputClassName}
           style={{ fontFamily: "Arial, sans-serif" }}
@@ -163,8 +169,8 @@ export function LeadCaptureForm({
 
       <button
         type="submit"
-        className={buttonClassName}
-        disabled={isSubmitting}
+        className={cn(buttonClassName, disableUntilValid && "disabled:cursor-not-allowed disabled:opacity-50")}
+        disabled={isSubmitting || (disableUntilValid && (!isValid || !hasPhone))}
       >
         <span>
           {isSubmitting ? submittingLabel : submitLabel}

@@ -112,6 +112,8 @@ export function LeadCaptureForm({
       <div>
         <Input
           id="form-field-email"
+          type="email"
+          autoComplete="email"
           placeholder="Seu melhor e-mail"
           className={emailInputClassName}
           style={{ fontFamily: "Arial, sans-serif" }}

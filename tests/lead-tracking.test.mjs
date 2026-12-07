@@ -97,7 +97,7 @@ function hooks() {
 test("all page versions preserve the selected DDI, normalize email, and omit plain contacts", async () => {
   const { buildLeadTrackingContact } = loadModule("lib/tracking/lead-meta-tracking.ts");
   const { PHONE_DDI_OPTIONS } = loadModule("lib/config/phone-ddi-options.ts");
-  for (const version of ["v5", "v6", "v7", "legacy"]) {
+  for (const version of ["v5", "v6", "v7", "v8", "v9", "legacy"]) {
     const contact = await buildLeadTrackingContact({ ...lead, email: ` ${lead.email} ` }, version);
     assert.equal(contact.tracking_schema, "lead-v1");
     assert.equal(contact.tracking_version, version);
@@ -168,7 +168,7 @@ test("storage scopes contact/attribution by request and preserves legacy records
   const attribution = { landing_page: globals.window.location.href, utms: { utm_source: "meta" } };
   const legacy = { email: "old@example.com", phone: "+5531999990000" };
   storage.saveLeadContact("old", legacy);
-  for (const trackingVersion of ["v5", "v6", "v7"]) {
+  for (const trackingVersion of ["v5", "v6", "v7", "v8", "v9"]) {
     const value = { ...lead, trackingVersion, attribution };
     assert.equal(storage.saveLeadContact(trackingVersion, value), true);
     assert.deepEqual(plain(storage.readLeadContact(trackingVersion)), value);
@@ -187,6 +187,8 @@ test("bootstrap seeds each landing page with empty matching and the full page UR
     ...Array.from({ length: 6 }, (_, index) => ["v5", `h${index}`]),
     ...Array.from({ length: 3 }, (_, index) => ["v6", `h${index + 1}`]),
     ["v7", "h1"],
+    ["v8", "h1"],
+    ["v9", "h1"],
   ];
   for (const [version, headline] of pages) {
     const globals = browser(`https://example.com/bldrc/${version}/${headline}/default/f/?utm_source=meta`);
@@ -332,6 +334,94 @@ for (const version of ["v5", "v6", "v7"]) {
     assert.equal(globals.window.dataLayer.length, 1);
     assert.match(react.render(Component).props.submitError, /armazenamento/);
   });
+}
+
+for (const version of ["v8", "v9"]) {
+  for (const slug of ["default", "pt"]) {
+    test(`${version}/${slug} publishes hash-only registration only after 202 and waits for GTM before redirecting`, async () => {
+      const landingUrl = `https://example.com/bldrc/${version}/h1/${slug}/f/?utm_source=meta&utm_campaign=bld`;
+      const globals = browser(landingUrl, false);
+      const react = hooks();
+      const payloads = [];
+      const oroPayloads = [];
+      let respond;
+      let fail = false;
+      const Component = loadModule(`app/bldrc/[version]/${version}/index.tsx`, globals, {
+        react: react.react,
+        "next/navigation": {
+          useParams: () => ({ version, headline: "h1", slug, temperature: "f" }),
+          useSearchParams: () => new URLSearchParams(globals.window.location.search),
+        },
+        "./headline": { Headline: [] },
+        "./container": { __esModule: true, default: () => null },
+        "@/app/modules/lead-capture/hook/use-create-lead-capture": {
+          useCreateLeadCapture: () => ({ mutateAsync: payload => {
+            payloads.push(payload);
+            if (fail) return Promise.reject(new Error("API failure"));
+            return new Promise(resolve => { respond = resolve; });
+          } }),
+        },
+        "@/app/modules/lead-capture/hook/use-captacao-oro-webhook": {
+          useCaptacaoOroWebhook: () => ({ mutateAsync: async payload => { oroPayloads.push(payload); } }),
+        },
+      }).default;
+      react.render(Component);
+      react.flushEffects();
+      const element = react.render(Component);
+      const input = { email: lead.email, ddi: "+1", whatsapp: "202-555-0100", normalizedPhone: "+12025550100" };
+      assert.equal(globals.window.dataLayer.length, 0, "rendering cannot emit a Lead");
+
+      fail = true;
+      await element.props.onSubmit(input);
+      fail = false;
+      for (const response of [{ status: 200, data: { requestId: "one" } }, { status: 202, data: {} }]) {
+        const pending = element.props.onSubmit(input);
+        respond(response);
+        await pending;
+        assert(react.render(Component).props.submitError);
+      }
+      assert.equal(globals.window.dataLayer.length, 0, "failures and unaccepted responses cannot emit a Lead");
+      assert.equal(oroPayloads.length, 0);
+      assert.equal(globals.window.location.href, landingUrl);
+
+      const pending = element.props.onSubmit(input);
+      assert.equal(globals.window.dataLayer.length, 0, "submission must wait for the API response");
+      respond({ status: 202, data: { requestId: "accepted-request" } });
+      await waitFor(() => globals.window.dataLayer.length === 1);
+      const event = globals.window.dataLayer[0];
+      assert.equal(event.event, "lead_registered");
+      assert.equal(event.event_id, "lead_registered:accepted-request");
+      assert.equal(event.tracking_version, version);
+      assert.equal(event.page_version, version);
+      assert.equal(event.email_sha256, sha256("lead@example.com"));
+      assert.equal(event.phone_sha256, sha256("12025550100"));
+      assert.deepEqual(plain(event.meta_user_data), { em: event.email_sha256, ph: event.phone_sha256 });
+      assert.equal(event.utm_source, "meta");
+      assert.equal(event.landing_page, landingUrl);
+      assert(!Object.hasOwn(event, "email"));
+      assert(!Object.hasOwn(event, "phone"));
+      assert(!Object.hasOwn(event, "telefone"));
+      assert(!JSON.stringify(event).includes(lead.email));
+      assert(!JSON.stringify(event).includes(input.normalizedPhone));
+      assert.equal(globals.window.location.href, landingUrl, "GTM gets a chance to process the event before navigation");
+      event.eventCallback();
+      await pending;
+      assert.equal(globals.window.dataLayer.length, 1);
+      assert.equal(globals.window.location.pathname, "/quiz-bld/");
+      const query = new URLSearchParams(globals.window.location.search);
+      assert.equal(query.get("requestId"), "accepted-request");
+      assert.equal(query.get("region"), slug === "pt" ? "pt" : null);
+      assert.equal(oroPayloads.length, 1);
+      assert.equal(oroPayloads[0].lead.phone, input.normalizedPhone);
+      assert.equal(payloads.at(-1).telefone, input.normalizedPhone);
+      assert.equal(payloads.at(-1).email, lead.email);
+      assert.equal(payloads.at(-1).utm_source, "meta");
+      const storage = loadModule("lib/lead-contact-storage.ts", globals);
+      const saved = storage.readLeadContact("accepted-request");
+      assert.equal(saved.trackingVersion, version);
+      assert.equal(saved.attribution.utms.utm_campaign, "bld");
+    });
+  }
 }
 
 test("quiz publishes hash-only leadscore for new and legacy contacts, preserving API payload and score", async () => {

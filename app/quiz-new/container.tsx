@@ -76,7 +76,7 @@ export default function ContainerQuest({
               <div className="mb-6 md:mb-8 flex justify-center">
                 <Image
                   src="/images/bldrc/logo_blindado_2027.png"
-                  alt="Logotipo Resgate dos otimistas"
+                  alt="Logotipo 2027 Blindado"
                   width={
                     typeof window !== "undefined" && window.innerWidth > 768
                       ? 320
@@ -231,7 +231,7 @@ export default function ContainerQuest({
                               : submitSuccess
                                 ? "ENVIADO"
                                 : "ENVIAR"
-                            : "PROXIMA"}
+                            : "PRÓXIMA"}
                         </Button>
                       </div>
                     </>
@@ -244,7 +244,7 @@ export default function ContainerQuest({
                   className="text-white text-xs md:text-sm mb-4 md:mb-5"
                   style={{ fontFamily: '"Roboto", Sans-serif' }}
                 >
-                  Apos responder as questoes, toque no botao abaixo
+                  Após responder as questões, toque no botão abaixo
                   <br className="hidden md:block" />
                   para receber o link e materiais do evento:
                 </p>
@@ -270,7 +270,7 @@ export default function ContainerQuest({
           className="text-gray-400 text-sm md:text-base text-center"
           style={{ color: "#fff", fontFamily: '"Roboto", Sans-serif' }}
         >
-          © 2027. All rights reserved. Politica de Privacidade.
+          © 2027 Blindado. Todos os direitos reservados. Política de Privacidade.
         </p>
       </footer>
     </div>

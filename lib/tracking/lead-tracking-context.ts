@@ -1,4 +1,4 @@
-export type LeadTrackingVersion = "v5" | "v6" | "v7" | "legacy";
+export type LeadTrackingVersion = "v5" | "v6" | "v7" | "v8" | "v9" | "legacy";
 
 export interface LeadAttribution {
   landing_page: string;
@@ -34,7 +34,7 @@ function readUtms(search: string): Record<string, string> {
 }
 
 export function getLeadPageVersion(pathname: string): Exclude<LeadTrackingVersion, "legacy"> | undefined {
-  return /^\/bldrc\/(v[567])(?:\/|$)/.exec(pathname)?.[1] as
+  return /^\/bldrc\/(v[5-9])(?:\/|$)/.exec(pathname)?.[1] as
     Exclude<LeadTrackingVersion, "legacy"> | undefined;
 }
 

@@ -18,11 +18,11 @@ export default function TermosDeUso() {
         <div className="space-y-6 text-[16px] leading-8">
 
           <p>
-            <strong>AEON LTDA</strong>
+            <strong>ALIANCA DIVERGENTE LTDA</strong>
           </p>
 
           <p>
-            Estes Termos de Uso regem o acesso e utilização da página de inscrição disponibilizada pela <strong>AEON LTDA</strong>, pessoa jurídica de direito privado, inscrita no CNPJ n. 48.424.807/0001-88.
+            Estes Termos de Uso regem o acesso e utilização da página de inscrição disponibilizada pela <strong>ALIANCA DIVERGENTE LTDA</strong>, pessoa jurídica de direito privado, inscrita no CNPJ n. 48.424.807/0001-88.
           </p>
 
           <p>
@@ -34,7 +34,7 @@ export default function TermosDeUso() {
           </h2>
 
           <p>
-            A <strong>AEON LTDA</strong> é uma empresa educacional que desenvolve conteúdos, treinamentos e eventos online voltados ao desenvolvimento pessoal e profissional, guiando pessoas em direção a uma vida mais autêntica e significativa.
+            A <strong>ALIANCA DIVERGENTE LTDA</strong> é uma empresa educacional que desenvolve conteúdos, treinamentos e eventos online voltados ao desenvolvimento pessoal e profissional, guiando pessoas em direção a uma vida mais autêntica e significativa.
           </p>
 
           <h2 className="text-2xl font-bold pt-6">
@@ -42,7 +42,7 @@ export default function TermosDeUso() {
           </h2>
 
           <p>
-            A página de captura tem como finalidade realizar a inscrição de interessados em participar de evento online gratuito promovido pela <strong>AEON LTDA</strong>, transmitido por meio da plataforma YouTube.
+            A página de captura tem como finalidade realizar a inscrição de interessados em participar de evento online gratuito promovido pela <strong>ALIANCA DIVERGENTE LTDA</strong>, transmitido por meio da plataforma YouTube.
           </p>
 
           <p>
@@ -58,7 +58,7 @@ export default function TermosDeUso() {
           </p>
 
           <p>
-            c) Comunicados, lembretes e materiais complementares enviados por e-mail ou outros canais informados pela <strong>AEON LTDA</strong>.
+            c) Comunicados, lembretes e materiais complementares enviados por e-mail ou outros canais informados pela <strong>ALIANCA DIVERGENTE LTDA</strong>.
           </p>
 
           <h2 className="text-2xl font-bold pt-6">
@@ -94,7 +94,7 @@ export default function TermosDeUso() {
           </p>
 
           <p>
-            As informações coletadas poderão ser utilizadas para fins estatísticos, personalização da experiência do usuário, segmentação de comunicação, desenvolvimento de conteúdos, ações comerciais e melhoria dos serviços e eventos oferecidos pela <strong>AEON LTDA</strong>, sempre em conformidade com a legislação vigente aplicável, especialmente a Lei Geral de Proteção de Dados Pessoais (LGPD – Lei nº 13.709/2018).
+            As informações coletadas poderão ser utilizadas para fins estatísticos, personalização da experiência do usuário, segmentação de comunicação, desenvolvimento de conteúdos, ações comerciais e melhoria dos serviços e eventos oferecidos pela <strong>ALIANCA DIVERGENTE LTDA</strong>, sempre em conformidade com a legislação vigente aplicável, especialmente a Lei Geral de Proteção de Dados Pessoais (LGPD – Lei nº 13.709/2018).
           </p>
 
           <h2 className="text-2xl font-bold pt-6">
@@ -114,7 +114,7 @@ export default function TermosDeUso() {
           </h2>
 
           <p>
-            A <strong>AEON LTDA</strong> poderá alterar datas, horários, formatos ou condições do evento online, bem como cancelar ou interromper sua disponibilização, sem necessidade de aviso prévio, em casos de necessidade operacional, técnica ou estratégica.
+            A <strong>ALIANCA DIVERGENTE LTDA</strong> poderá alterar datas, horários, formatos ou condições do evento online, bem como cancelar ou interromper sua disponibilização, sem necessidade de aviso prévio, em casos de necessidade operacional, técnica ou estratégica.
           </p>
 
           <h2 className="text-2xl font-bold pt-6">
@@ -122,7 +122,7 @@ export default function TermosDeUso() {
           </h2>
 
           <p>
-            Todos os conteúdos disponibilizados durante o evento, incluindo vídeos, apresentações, materiais escritos, marcas, logotipos e demais elementos relacionados, são protegidos pela legislação de propriedade intelectual, sendo vedada sua reprodução, distribuição ou utilização sem autorização prévia da <strong>AEON LTDA</strong>.
+            Todos os conteúdos disponibilizados durante o evento, incluindo vídeos, apresentações, materiais escritos, marcas, logotipos e demais elementos relacionados, são protegidos pela legislação de propriedade intelectual, sendo vedada sua reprodução, distribuição ou utilização sem autorização prévia da <strong>ALIANCA DIVERGENTE LTDA</strong>.
           </p>
 
           <h2 className="text-2xl font-bold pt-6">
@@ -135,7 +135,7 @@ export default function TermosDeUso() {
 
           <div className="pt-8">
             <p>
-              <strong>AEON LTDA</strong>
+              <strong>ALIANCA DIVERGENTE LTDA</strong>
             </p>
 
             <p>

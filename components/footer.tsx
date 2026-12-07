@@ -67,7 +67,7 @@ export default function Footer() {
 					</div>
 
 					<p className="text-center font-raleway text-[12px] leading-[135%] text-white lg:text-left">
-						ALIANCA DIVERGENTE LTDA - CNPJ: 59.301.463.0001-36
+						ALIANCA DIVERGENTE LTDA - CNPJ: 59.301.463/0001-36
 					</p>
 				</div>
 			</footer>

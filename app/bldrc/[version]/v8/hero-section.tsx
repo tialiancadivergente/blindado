@@ -140,6 +140,7 @@ export default function HeroSection({
 
           <div className="w-full md:max-w-[460px]">
             <LeadCaptureForm
+              disableUntilValid
               formName={formName}
               onSubmit={onSubmit}
               submitError={submitError}

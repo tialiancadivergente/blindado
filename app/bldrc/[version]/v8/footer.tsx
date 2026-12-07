@@ -58,7 +58,7 @@ export default function Footer() {
 							</p>
 
 							<p>
-								CNPJ: 59.301.463.0001-36
+								CNPJ: 59.301.463/0001-36
 							</p>
 						</div>
 

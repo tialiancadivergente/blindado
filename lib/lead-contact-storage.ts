@@ -14,7 +14,7 @@ function trackingDetails(contact: { trackingVersion?: unknown; attribution?: unk
   const version = contact.trackingVersion;
   const attribution = readLeadAttribution(contact.attribution);
   return {
-    ...(version === "v5" || version === "v6" || version === "v7" || version === "legacy"
+    ...(version === "v5" || version === "v6" || version === "v7" || version === "v8" || version === "v9" || version === "legacy"
       ? { trackingVersion: version } : {}),
     ...(attribution ? { attribution } : {}),
   };

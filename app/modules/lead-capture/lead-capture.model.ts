@@ -73,7 +73,7 @@ const BRAZIL_DDI = "+55";
 
 export const leadCaptureFormSchema = z
   .object({
-    email: z.string().trim().email("Informe um e-mail valido."),
+    email: z.string().trim().email("Informe um e-mail válido."),
     ddi: z.string().min(1, "Selecione um DDI."),
     whatsapp: z.string().trim(),
   })
