@@ -34,7 +34,7 @@ export default function JourneySection() {
         <p className="text-background font-medium mb-8 md:text-2xl max-w-3xl mx-auto">
         <span className="font-bold">Chega de dar o seu máximo e só ficar se perguntando o que faltou.</span> Depois, fazer aquela velha mania inútil vai
           se perguntar o que falta para você ter o resultado merecido pelo seu esforço.
-          <span className="font-bold"> Faça parte do Resgate dos Otimistas</span> ou continue se questionando e
+          <span className="font-bold"> Faça parte da edição inédita e única do 2027 Blindados</span> ou continue se questionando e
           justificando o seu "quase sucesso".
         </p>
 
