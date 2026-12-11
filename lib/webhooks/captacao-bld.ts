@@ -2,7 +2,7 @@ import { z } from "zod";
 import { normalizeTemperature, type NormalizedTemperature } from "@/lib/temperature-utils";
 
 export const CAPTACAO_BLD_ORGANIC_WEBHOOK_URL =
-  "https://n8n.prod.awsales.io/webhook-test/captura-leads-bld-jan27-org";
+  "https://n8n.prod.awsales.io/webhook/captura-leads-bld-jan27-org";
 export const CAPTACAO_BLD_TRAFFIC_WEBHOOK_URL =
   "https://n8n.prod.awsales.io/webhook/captura-leads-bld-jan27-traf";
 
