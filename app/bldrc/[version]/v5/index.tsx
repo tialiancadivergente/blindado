@@ -16,6 +16,8 @@ import {
   type NormalizedTemperature,
 } from "@/lib/temperature-utils";
 import { useCreateLeadCapture } from "@/app/modules/lead-capture/hook/use-create-lead-capture";
+import { useCaptacaoBldWebhook } from "@/app/modules/lead-capture/hook/use-captacao-bld-webhook";
+import { buildCaptacaoBldPayload } from "@/lib/webhooks/captacao-bld";
 import type {
   LeadRegistrationPayload,
 } from "@/app/modules/lead-capture/lead-capture.model";
@@ -38,6 +40,7 @@ export default function Formv3() {
   const { launch, season, tag_id } = LEAD_TRACK_CONFIG;
 
   const mutationCreate = useCreateLeadCapture();
+  const mutationCaptacaoBld = useCaptacaoBldWebhook(temperatura);
 
   useEffect(() => {
     if (params && params.temperature) {
@@ -109,6 +112,19 @@ export default function Formv3() {
 
       if (!requestId) {
         throw new Error("requestId nao retornado na resposta.");
+      }
+
+      try {
+        const captacaoBldPayload = buildCaptacaoBldPayload({
+          launch,
+          season,
+          temperatura,
+          lead: { phone: data.normalizedPhone, email: data.email },
+          getUtmValue,
+        });
+        await mutationCaptacaoBld.mutateAsync(captacaoBldPayload);
+      } catch {
+        console.warn("Falha na automacao de captacao BLD. Continuando para o quiz.");
       }
 
       if (!saveLeadContact(requestId, {
