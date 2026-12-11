@@ -7,6 +7,7 @@ export const PHONE_DDI_OPTIONS = [
   { value: "+34", label: "🇪🇸 +34" },
   { value: "+33", label: "🇫🇷 +33" },
   { value: "+49", label: "🇩🇪 +49" },
+  { value: "+41", label: "🇨🇭 +41" },
   { value: "+39", label: "🇮🇹 +39" },
   { value: "+81", label: "🇯🇵 +81" },
   { value: "+86", label: "🇨🇳 +86" },
