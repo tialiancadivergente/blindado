@@ -27,7 +27,6 @@ const GoogleTagManager = () => {
         const isNomineesSlug = normalizedSlug.length === 1 && normalizedSlug[0] === 'nominees';
 
         if (isNomineesSlug) {
-            console.log('gtmId =====> ', '');
             return;
         }
 
@@ -58,9 +57,23 @@ const GoogleTagManager = () => {
             return defaultGtmId;
         };
 
+        // Subdomínios de dois níveis (ex.: bld.tt.aliancadivergente.com.br) têm GTM fixo,
+        // com prioridade sobre as regras de temperatura e de subdomínio simples.
+        const getGtmIdByTwoLevelSubdomain = (hostname: string) => {
+            const [first, second] = hostname.split(':')[0].toLowerCase().split('.');
+            const map: Record<string, string> = {
+                'bld.tt': 'GTM-WD86PJNQ',
+                'bld.gg': 'GTM-M58D86DR',
+            };
+            return map[`${first}.${second}`];
+        };
+
         const host = typeof window !== 'undefined' ? window.location.hostname : '';
+        const gtmIdBySubdomain = host ? getGtmIdByTwoLevelSubdomain(host) : undefined;
         const gtmIdByPath = getGtmIdByPathname();
-        const gtmId = gtmIdByPath !== defaultGtmId
+        const gtmId = gtmIdBySubdomain
+            ? gtmIdBySubdomain
+            : gtmIdByPath !== defaultGtmId
             ? gtmIdByPath
             : host
                 ? getGtmIdByHostname(host)
