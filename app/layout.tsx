@@ -65,9 +65,9 @@ const darkerGrotesque = Darker_Grotesque({
 })
 
 export const metadata: Metadata = {
-  title: "2027 Blindado",
+  title: "Blindado 2027 · Workshop online e gratuito",
   description:
-    "Faça seu diagnóstico de dependência emocional gratuito e descubra como aumentar seu nível de permissão.",
+    "Workshop online e gratuito, 11, 12 e 13 de janeiro: crie uma blindagem financeira, emocional e física e pare de travar no mesmo lugar em 2027.",
   icons: {
     icon: '/images/cropped-Alianca-Divergente-Logotipo-Favicon-32x32.png',
     shortcut: '/images/cropped-Alianca-Divergente-Logotipo-Favicon-32x32.png',

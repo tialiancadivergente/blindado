@@ -75,7 +75,7 @@ export default function Biography() {
               </p>
 
               <p>
-                Terapeuta, empresário, escritor e pesquisador, Elton tem a
+                Mentor, empresário, escritor e pesquisador, Elton tem a
                 habilidade rara de te mostrar o que ninguém conseguiu e
                 te fazer entender, de forma simples e direta, o que
                 precisa mudar para 2027 não ser apenas mais um ano.
@@ -89,8 +89,12 @@ export default function Biography() {
               </p>
 
               <p>
-                Você pode ser o próximo a romper esse ciclo e construir
-                uma virada real. Não perca essa oportunidade.
+                No Blindado 2027, você vai entender o que pode estar te travando 
+                e quais passos dar para mudar isso. Não perca essa oportunidade.
+              </p>
+
+              <p>
+                Resultados individuais variam. Este evento não garante ganhos financeiros. 
               </p>
 
             </div>
