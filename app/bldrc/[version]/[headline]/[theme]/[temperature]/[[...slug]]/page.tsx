@@ -1,7 +1,8 @@
 "use client";
 
 import Formv10 from "@/app/bldrc/[version]/v10";
-import Formv11 from "@/app/bldrc/[version]/V11";
+import Formv11 from "@/app/bldrc/[version]/v11";
+import Formv12 from "@/app/bldrc/[version]/v12";
 import Formv5 from "@/app/bldrc/[version]/v5";
 import Formv6 from "@/app/bldrc/[version]/v6";
 import Formv7 from "@/app/bldrc/[version]/v7";
@@ -70,6 +71,14 @@ export default function Home() {
     return (
       <SplashScreenV4>
         <Formv11 />
+      </SplashScreenV4>
+    );
+  }
+
+    if (version === "v12") {
+    return (
+      <SplashScreenV4>
+        <Formv12 />
       </SplashScreenV4>
     );
   }
