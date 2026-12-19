@@ -21,7 +21,17 @@ const nextConfig = {
     parallelServerBuildTraces: true,
     parallelServerCompiles: true,
   },
-  trailingSlash: false
+  trailingSlash: false,
+  async redirects() {
+    return [
+      {
+        // Normaliza a temperatura "indi" para "ind" em qualquer versão da bldrc
+        source: '/bldrc/:version/:headline/:theme/indi/:slug*',
+        destination: '/bldrc/:version/:headline/:theme/ind/:slug*',
+        permanent: false,
+      },
+    ]
+  },
 }
 
 mergeConfig(nextConfig, userConfig)

@@ -4,6 +4,7 @@ import Formv10 from "@/app/bldrc/[version]/v10";
 import Formv11 from "@/app/bldrc/[version]/v11";
 import Formv12 from "@/app/bldrc/[version]/v12";
 import Formv13 from "@/app/bldrc/[version]/v13";
+import Formv14 from "@/app/bldrc/[version]/v14";
 import Formv5 from "@/app/bldrc/[version]/v5";
 import Formv6 from "@/app/bldrc/[version]/v6";
 import Formv7 from "@/app/bldrc/[version]/v7";
@@ -88,6 +89,14 @@ export default function Home() {
     return (
       <SplashScreenV4>
         <Formv13 />
+      </SplashScreenV4>
+    );
+  }
+
+  if (version === "v14") {
+    return (
+      <SplashScreenV4>
+        <Formv14 />
       </SplashScreenV4>
     );
   }

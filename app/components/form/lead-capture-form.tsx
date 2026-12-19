@@ -6,7 +6,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { PHONE_DDI_OPTIONS } from "@/lib/config/phone-ddi-options";
 import { cn } from "@/lib/utils";
-import { leadCaptureFormSchema, LeadCaptureFormValues } from "@/app/modules/lead-capture/lead-capture.model";
+import { leadCaptureFormSchema, LeadCaptureFormValues, LeadCaptureFormWithNameValues } from "@/app/modules/lead-capture/lead-capture.model";
 
 export interface LeadCaptureSubmitData extends LeadCaptureFormValues {
   normalizedPhone: string;
@@ -26,6 +26,26 @@ export interface LeadCaptureFormProps {
   submittingLabel?: string;
   submitError?: string | null;
   onSubmit: (data: LeadCaptureSubmitData) => void | Promise<void>;
+}
+
+export interface LeadCaptureWithNameSubmitData extends LeadCaptureFormWithNameValues {
+  normalizedPhone: string;
+}
+
+export interface LeadCaptureWithNameFormProps {
+  formId?: string;
+  formName?: string;
+  className?: string;
+  emailInputClassName: string;
+  ddiSelectClassName: string;
+  phoneInputClassName: string;
+  buttonClassName: string;
+  defaultValues?: Partial<LeadCaptureFormValues>;
+  disableUntilValid?: boolean;
+  submitLabel?: string;
+  submittingLabel?: string;
+  submitError?: string | null;
+  onSubmit: (data: LeadCaptureWithNameSubmitData) => void | Promise<void>;
 }
 
 function formatPhoneByDdi(value: string, ddi: string): string {

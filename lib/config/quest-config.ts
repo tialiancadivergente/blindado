@@ -7,6 +7,7 @@ const QUEST_WHATSAPP_URL_BY_TEMPERATURE = {
   m: "https://sendflow.click/i/bld27-traf",
   q: "https://sendflow.click/i/bld27-traf",
   t: "https://sendflow.click/i/bld27-traf",
+  ind: "https://sendflow.click/i/bld27-indi",
 } as const;
 
 const QUEST_WHATSAPP_URL_BY_REGION = {

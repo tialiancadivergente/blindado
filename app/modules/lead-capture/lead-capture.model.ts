@@ -57,6 +57,26 @@ export interface LeadRegistrationPayload {
   metadados?: LeadRegistrationMetadados;
 }
 
+export interface LeadRegistrationWithNamePayload {
+  name: string;
+  email: string;
+  telefone: string;
+  launch: string;
+  season: string;
+  cpf?: string;
+  page?: string;
+  path?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+  utm_term?: string;
+  utm_id?: string;
+  tag_id: string;
+  utms?: LeadRegistrationUtms;
+  metadados?: LeadRegistrationMetadados;
+}
+
 export interface LeadCaptureRequest {
   email: string;
   ddi: string;
@@ -92,3 +112,26 @@ export const leadCaptureFormSchema = z
   });
 
 export type LeadCaptureFormValues = z.infer<typeof leadCaptureFormSchema>;
+
+export const leadCaptureFormWithNameSchema = z
+  .object({
+    name: z.string().trim().min(2, "Informe seu nome."),
+    email: z.string().trim().email("Informe um e-mail válido."),
+    ddi: z.string().min(1, "Selecione um DDI."),
+    whatsapp: z.string().trim(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.ddi !== BRAZIL_DDI) {
+      return;
+    }
+
+    if (data.whatsapp.length < 15) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Informe um WhatsApp valido.",
+        path: ["whatsapp"],
+      });
+    }
+  });
+
+export type LeadCaptureFormWithNameValues = z.infer<typeof leadCaptureFormWithNameSchema>;

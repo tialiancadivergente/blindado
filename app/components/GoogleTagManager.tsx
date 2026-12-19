@@ -52,7 +52,7 @@ const GoogleTagManager = () => {
         };
 
         const getGtmIdByPathname = () => {
-            const isEligibleTemperature = normalizedTemperature === 'o' || normalizedTemperature === 'org';
+            const isEligibleTemperature = normalizedTemperature === 'o' || normalizedTemperature === 'org'  || normalizedTemperature === 'ind' || normalizedTemperature === 'indi';
             if (isEligibleTemperature) return oroOrgGtmId;
             return defaultGtmId;
         };
