@@ -25,6 +25,7 @@ import ContainerTeste from "./container";
 import { saveLeadContact } from "@/lib/lead-contact-storage";
 import { getLeadAttribution } from "@/lib/tracking/lead-tracking-context";
 import { buildLeadTrackingContact, publishLeadTrackingEvent } from "@/lib/tracking/lead-meta-tracking";
+import { isGtmDisabledHost } from "@/lib/tracking/gtm-disabled-hosts";
 
 export default function Formv3() {
   const params = useParams();
@@ -76,10 +77,13 @@ export default function Formv3() {
       const { utmObject, getUtmValue } = getTrackingUtmInfo();
       const cookies = getTrackingCookies();
       const attribution = getLeadAttribution();
-      const trackingContact = await buildLeadTrackingContact({
-        email: data.email,
-        phone: data.normalizedPhone,
-      }, "v5");
+      const shouldSendGtmEvent = !isGtmDisabledHost();
+      const trackingContact = shouldSendGtmEvent
+        ? await buildLeadTrackingContact({
+          email: data.email,
+          phone: data.normalizedPhone,
+        }, "v5")
+        : null;
 
       const payload: LeadRegistrationPayload = {
         email: data.email,
@@ -137,7 +141,9 @@ export default function Formv3() {
         return;
       }
 
-      await publishLeadTrackingEvent("lead_registered", trackingContact, { requestId, attribution });
+      if (trackingContact) {
+        await publishLeadTrackingEvent("lead_registered", trackingContact, { requestId, attribution });
+      }
 
       window.location.href = `/quiz-new/?temperature=${temperatura}&requestId=${encodeURIComponent(
         requestId

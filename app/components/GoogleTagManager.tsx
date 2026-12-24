@@ -6,6 +6,7 @@ import useUserIP from "../hooks/useUserIP";
 import { useParams, usePathname } from "next/navigation";
 import { buildLeadTrackingBootstrap } from "@/lib/tracking/lead-tracking-bootstrap";
 import { getLeadTrackingContext } from "@/lib/tracking/lead-tracking-context";
+import { isGtmDisabledHost } from "@/lib/tracking/gtm-disabled-hosts";
 
 const initializedGtmIds = new Set<string>();
 
@@ -69,6 +70,11 @@ const GoogleTagManager = () => {
         };
 
         const host = typeof window !== 'undefined' ? window.location.hostname : '';
+
+        if (isGtmDisabledHost(host)) {
+            return;
+        }
+
         const gtmIdBySubdomain = host ? getGtmIdByTwoLevelSubdomain(host) : undefined;
         const gtmIdByPath = getGtmIdByPathname();
         const gtmId = gtmIdBySubdomain
